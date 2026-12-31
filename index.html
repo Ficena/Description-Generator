@@ -454,7 +454,7 @@
 
     .bank-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
       gap: 12px;
     }
 
@@ -562,7 +562,7 @@
   <header class="topbar">
     <div class="brand">
       <h1>Ficena Descriptor Helper</h1>
-      <span>Read-Aloud Scene &amp; Sensory Builder</span>
+      <span>Read-Aloud Scene &amp; Sensory Builder · 480 Beats · 100 Words</span>
     </div>
     <div class="top-actions">
       <button class="btn btn-sm" id="expandAllBtn" type="button">Expand Filters</button>
@@ -730,454 +730,817 @@
     ];
 
     /* =====================================================================
-       SENSORY DATA BY ENVIRONMENT
+       SENSORY DATA BY ENVIRONMENT (DOUBLED: 8 PHRASES PER SENSE)
        ===================================================================== */
     const ENV_DATA = {
       "Home / Interior": {
-        nouns: ["room", "study", "hall", "parlor", "chamber", "cottage interior"],
+        nouns: ["room", "study", "hall", "parlor", "chamber", "cottage interior", "drawing room", "loft", "dining hall", "bedchamber", "antechamber", "den"],
         sight: [
           "thin shafts of light slice across dust-hung furniture",
           "flickering candlelight stretches long shadows over the wainscoting",
           "faded tapestries sag along warped plaster walls",
-          "polished floorboards catch the amber glow from the hearth"
+          "polished floorboards catch the amber glow from the hearth",
+          "pale drapes stir slowly behind soot-rimmed leaded glass",
+          "stacked trunks and rolled rugs crowd the dimly lit corners",
+          "a cracked mirror tilts slightly on its nail, doubling the lamplight",
+          "heavy oak rafters vanish into a pocket of dark ceiling shadow"
         ],
         sound: [
           "floorboards creak sharply beneath every shift in weight",
           "a tall clock ticks steadily in the corner",
           "wind rattles loosely inside the windowpanes",
-          "the kettle murmurs softly on a cooling grate"
+          "the kettle murmurs softly on a cooling grate",
+          "a distant hinge whines as a draft pushes an upstairs door",
+          "settling timber pops softly inside the outer walls",
+          "moth wings brush lightly against the glass lantern globe",
+          "voices from another room filter faintly through the stone fireplace"
         ],
         smell: [
           "old parchment, beeswax, and dry cedar",
           "stale hearth smoke and lingering herbs",
           "damp wool, polished oak, and faint mildew",
-          "spiced tea and warm tallow"
+          "spiced tea and warm tallow",
+          "dried lavender, linseed oil, and soot",
+          "leather bindings, cold ashes, and dusty velvet",
+          "baked apples, damp mortar, and pine soap",
+          "peppery broth cooling beneath stale lamp oil"
         ],
         air: [
           "drafts slip quietly beneath the doorframe",
           "the air sits close and still, holding onto the day's warmth",
           "a faint chill clings to the stonework near the hearth",
-          "dust tickles the back of your throat with every breath"
+          "dust tickles the back of your throat with every breath",
+          "a thin film of grit coats every shelf your fingers graze",
+          "the floorboards bow slightly underfoot where age has softened them",
+          "cool air pours down steadily from the dark stairwell",
+          "the room feels hushed, padded by heavy rugs and curtains"
         ],
         detail: [
           "a half-burned candle sits melted into its brass dish",
           "the rug is worn threadbare in a neat path toward the desk",
           "scuffed boot prints stop just short of the threshold",
-          "stacks of leaning books crowd the corner sill"
+          "stacks of leaning books crowd the corner sill",
+          "a silver letter opener rests across an unsealed envelope",
+          "freshly trimmed wicks lie curled inside a chipped saucer",
+          "faded ink blooms outward across one corner of the blotter",
+          "a brass latch hangs loose by a single bent screw"
         ]
       },
       "Tavern / Inn": {
-        nouns: ["common room", "tavern", "taproom", "hearth room", "inn hall"],
+        nouns: ["common room", "tavern", "taproom", "hearth room", "inn hall", "alehouse", "public house", "drinking den", "roadside inn", "feast hall"],
         sight: [
           "lantern light glows thick through hanging pipe smoke",
           "mismatched tables crowd shoulder to shoulder around a blackened hearth",
           "chalkboard menus hang crookedly behind the scarred bar",
-          "condensation beads down tall mugs beside flickering stubs of wax"
+          "condensation beads down tall mugs beside flickering stubs of wax",
+          "shelves of dusty green bottles catch the leaping orange firelight",
+          "hanging brass pots sway gently above the swinging kitchen door",
+          "muddy cloaks steam slowly on iron pegs beside the hearth",
+          "card players hunch tightly over a grease-stained corner booth"
         ],
         sound: [
           "overlapping murmurs swell into sudden bursts of laughter",
           "ceramic plates clatter against heavy wooden trays",
           "a lone fiddle scrapes out a lively tune near the fire",
-          "chair legs grind roughly across sticky floorboards"
+          "chair legs grind roughly across sticky floorboards",
+          "a wooden keg thuds hollowly beneath the bar counter",
+          "heavy tankards slap down hard enough to rattle the salt cellars",
+          "a barking laugh cuts clean across the low din",
+          "spitting fat hisses brightly from the open kitchen hatch"
         ],
         smell: [
           "roasted meat, spilled ale, and charred firewood",
           "yeasty bread, tallow smoke, and damp cloaks",
           "peppery stew, sour wine, and sweat",
-          "burnt grease and spiced cider"
+          "burnt grease and spiced cider",
+          "sweet pipe-weed, sour beer, and wet dog",
+          "pickled onions, charred garlic, and tallow candles",
+          "pine pitch, dark rum, and hearth ash",
+          "warm butter, old sawdust, and stale cider"
         ],
         air: [
           "hearth heat hits your face as soon as the door swings shut",
           "the room feels thick, humid, and close with crowd warmth",
           "a sharp rush of cold air rolls in whenever a patron leaves",
-          "sticky grime coats the edge of the nearest tabletop"
+          "sticky grime coats the edge of the nearest tabletop",
+          "woodsmoke curls lazily enough to make your eyes sting",
+          "grease-slicked floorboards offer faint resistance beneath your heels",
+          "cool night air spills down from a cracked transom window",
+          "the warmth feels heavy and drowsy after a long road"
         ],
         detail: [
           "deep knife marks and old drink rings scar the bar top",
           "muddy straw has been swept loosely toward the hearthstones",
           "someone's forgotten tin cup still sits half-full in the corner",
-          "a brass bell rests beside a ledger stained with dark ink"
+          "a brass bell rests beside a ledger stained with dark ink",
+          "a bent iron dart hangs stuck in the doorframe above the hearth",
+          "pinned bounty notices curl yellow beside the doorpost",
+          "a cracked slate lists today's stew with the price smudged out",
+          "wax drippings stack into pale miniature cliffs on each lantern sconce"
         ]
       },
       "Temple / Shrine": {
-        nouns: ["sanctuary", "shrine", "nave", "chapel", "inner sanctum"],
+        nouns: ["sanctuary", "shrine", "nave", "chapel", "inner sanctum", "cloister", "altar hall", "vestry", "crypt chapel", "belfry"],
         sight: [
           "pale light filters through narrow stained glass onto worn flagstones",
           "dozens of votive candles burn in neat, trembling rows",
           "tall pillars rise into shadow above carved reliefs",
-          "thin ribbons of incense curl lazily toward the vaulted ceiling"
+          "thin ribbons of incense curl lazily toward the vaulted ceiling",
+          "sunbeams ignite floating motes of ash in golden spears",
+          "weathered bronze braziers ring the sunken marble dais",
+          "painted saints stare calmly down from peeling plaster arches",
+          "long crimson banners hang motionless in the upper dusk"
         ],
         sound: [
           "footsteps echo far longer than they should off the stone",
           "a soft hum of hushed prayer drifts from the back alcove",
           "wax pops quietly in the heavy silence",
-          "a distant chime resonates once and fades into the rafters"
+          "a distant chime resonates once and fades into the rafters",
+          "water laps gently inside a carved stone basin",
+          "sandals whisper rhythmically down the side aisle",
+          "a heavy wooden pew creaks sharply under sudden quiet",
+          "wind hums a low single note through the high stone louvers"
         ],
         smell: [
           "sweet resin incense, cool stone, and melted beeswax",
           "crushed sage, old linen, and damp marble",
           "stale floral offerings and dry mortar",
-          "clean cedar oil and ash from burnt petitions"
+          "clean cedar oil and ash from burnt petitions",
+          "myrrh, lamp oil, and cold slate",
+          "dry parchment, beeswax polish, and rain-damp granite",
+          "withered lilies and charcoal embers",
+          "old brass polish, salt air, and faint smoke"
         ],
         air: [
           "a hush settles over your shoulders like cool linen",
           "the air feels noticeably colder than the street outside",
           "still, reverent air hangs thick around the altar",
-          "marble chill radiates straight through the soles of your boots"
+          "marble chill radiates straight through the soles of your boots",
+          "thin incense smoke catches softly in the back of your throat",
+          "the vast ceiling pulls warmth upward, leaving the floor crisp",
+          "a soft, cool draft circles silently behind the pillars",
+          "every sound feels dampened by the weight of stacked stone"
         ],
         detail: [
           "kneeling stones sit hollowed smooth by decades of use",
           "dried garlands hang crumbling from the edge of the altar",
           "tarnished offering bowls hold a scattering of copper coins",
-          "gold leaf flakes gently from a weathered halo carving"
+          "gold leaf flakes gently from a weathered halo carving",
+          "strips of inked prayer-cloth lie knotted around an iron rail",
+          "a chipped alabaster basin reflects the dim ceiling fresco",
+          "tall brass snuffers lean neatly against the lectern base",
+          "old candle smoke has stained a dark teardrop above each alcove"
         ]
       },
       "Dungeon / Sewer": {
-        nouns: ["corridor", "cellblock", "stone passage", "under-hall", "tunnel"],
+        nouns: ["corridor", "cellblock", "stone passage", "under-hall", "tunnel", "drainage vault", "cistern", "oubliette", "lockup", "sluice"],
         sight: [
           "torchlight catches only the wet sheen on dressed stone blocks",
           "iron bars stand streaked with orange rust inside dark alcoves",
           "murky runoff crawls along a sunken channel down the center",
-          "black mold spreads in slow maps across the low arches"
+          "black mold spreads in slow maps across the low arches",
+          "sagged iron grates divide the tunnel into dark slices",
+          "pale lichen clings in ragged patches beside seeping mortar",
+          "crumbling brick buttresses narrow the walkway to single file",
+          "dark water mirrors your lantern in oily, trembling rings"
         ],
         sound: [
           "slow drips plink rhythmically into unseen puddles",
           "rusted chain links groan once somewhere down the hall",
           "skittering claws vanish behind a floor grate",
-          "your breathing sounds uncomfortably loud between the tight walls"
+          "your breathing sounds uncomfortably loud between the tight walls",
+          "sluggish runoff gurgles softly past a blocked stone sluice",
+          "a distant iron gate bangs shut, sending a flat thud through the rock",
+          "loose grit slides off the ceiling and splashes faintly",
+          "wet leather squelches loud with every cautious step"
         ],
         smell: [
           "wet iron, sour mildew, and stagnant drain water",
           "stale rot, sulfur, and cold mortar",
           "acrid lamp oil and damp lime",
-          "coppery grime and old tallow"
+          "coppery grime and old tallow",
+          "rancid tallow, mossy brick, and cold sewage",
+          "wet ash, rust flakes, and sour straw",
+          "bitter algae, stagnant mud, and sharp ammonia",
+          "chalky damp and long-dead fire smoke"
         ],
         air: [
           "heavy, clammy air clings straight to your skin",
           "a sluggish draft carries a metallic chill from deeper down",
           "slick condensation coats every surface your hand brushes",
-          "the low ceiling presses in tight above your head"
+          "the low ceiling presses in tight above your head",
+          "cold seepage creeps straight into your boot seams",
+          "stagnant air sits thick enough to make lantern flames gutter",
+          "a faint draft smells oddly fresher than the chamber behind you",
+          "damp stone leaches warmth out of your palms almost instantly"
         ],
         detail: [
           "faint tally marks lie scratched into the stone beside the doorframe",
           "rusted shackles dangle unevenly from a bolted iron ring",
           "slick moss gathers where seepage leaks between the blocks",
-          "a collapsed hinge leaves one heavy door wedged ajar"
+          "a collapsed hinge leaves one heavy door wedged ajar",
+          "a broken clay bowl lies half-submerged in grey silt",
+          "pale chalk symbols sit smudged near the drain arch",
+          "old straw mattresses have matted flat against the damp wall",
+          "a bent iron key snap sits wedged inside a jammed floor lock"
         ]
       },
       "Cave / Mine": {
-        nouns: ["cavern", "tunnel", "shaft", "grotto", "chamber"],
+        nouns: ["cavern", "tunnel", "shaft", "grotto", "chamber", "fissure", "gallery", "adit", "vault", "sinkhole"],
         sight: [
           "jagged rock faces swallow lantern light within a few paces",
           "pale mineral streaks glitter faintly along the damp walls",
           "timber braces bow slightly beneath rough-hewn stone ceilings",
-          "a black drop-off disappears beneath the narrow ledge"
+          "a black drop-off disappears beneath the narrow ledge",
+          "damp stalactites hang like stone fangs from the arched roof",
+          "rust-colored runoff paints vertical ribbons down the cliff face",
+          "stacked ore carts sit tilted beside a collapsed plank bridge",
+          "pale roots dangle weakly through a hairline crack overhead"
         ],
         sound: [
           "loose gravel clatters away into a distant hollow",
           "echoes bend and repeat faintly off unseen chambers",
           "water ticks steadily from the hanging limestone above",
-          "a low groan settles deep inside the rock face"
+          "a low groan settles deep inside the rock face",
+          "boots crunch loud over dry shale and fallen chips",
+          "a subterranean stream whispers steadily somewhere out of sight",
+          "timber shoring creaks under unseen tons of stone",
+          "a faint whistling draft slips through a narrow wall crack"
         ],
         smell: [
           "crushed wet stone, cold clay, and iron ore",
           "earthy dampness and faint sulfur",
           "old lantern soot and splintered pine timber",
-          "sharp limestone dust and mineral water"
+          "sharp limestone dust and mineral water",
+          "cold wet slate, rust, and stagnant guano",
+          "chalky rock powder and damp moss",
+          "burnt blasting fuse and sour mud",
+          "metallic copper dust and ice-cold air"
         ],
         air: [
           "bitter underground chill settles straight into your bones",
           "stale, unmoving air tastes faintly of chalk",
           "a sudden cool draft breathes upward from the lower fissure",
-          "damp grit collects swiftly along your sleeves"
+          "damp grit collects swiftly along your sleeves",
+          "the heavy dark feels almost physical beyond your light ring",
+          "slick clay clings greedily to your heels with every step",
+          "cool mist hangs low over the shallow floor pools",
+          "your voice drops flat as soon as the tunnel narrows"
         ],
         detail: [
           "old pickaxe scars crisscross the narrow seam of rock",
           "a rusted rail track vanishes under a pile of fallen scree",
           "shallow pools mirror the ceiling with glass-smooth stillness",
-          "calcified ripples coat the floor like frozen wax"
+          "calcified ripples coat the floor like frozen wax",
+          "a cracked wooden lantern hangs forgotten from a bowed support beam",
+          "numbered chalk arrows point deeper down the forked shaft",
+          "piles of sorted rubble sit stacked neatly beside the wall",
+          "pale blind moss mats the rim of a dripping fissure"
         ]
       },
       "City / Street": {
-        nouns: ["alley", "street", "plaza", "thoroughfare", "market lane"],
+        nouns: ["alley", "street", "plaza", "thoroughfare", "market lane", "courtyard", "row", "square", "causeway", "promenade"],
         sight: [
           "crowded eaves lean inward, trimming the sky down to a narrow ribbon",
           "canvas awnings ripple above packed stalls and hanging lanterns",
           "wet cobblestones glint with smeared grease and wagon tracks",
-          "weathered timber balconies sag beneath lines of drying laundry"
+          "weathered timber balconies sag beneath lines of drying laundry",
+          "iron shop signs creak crookedly from scrolled wall brackets",
+          "whitewashed plaster gives way to dark soot near the lower stones",
+          "crowds thread smoothly around a fountain stained green with moss",
+          "stacked barrels choke the mouth of a narrow service lane"
         ],
         sound: [
           "iron-rimmed wheels rattle relentlessly over uneven cobbles",
           "vendors call over one another beneath a steady wash of footsteps",
           "a shutter slams sharply three stories up",
-          "dogs bark back and forth down a crooked side lane"
+          "dogs bark back and forth down a crooked side lane",
+          "a blacksmith's hammer rings clearly two streets over",
+          "coins clink quickly as merchants argue across wooden counters",
+          "boot heels click briskly along the stone colonnade",
+          "a cracked brass bell marks the hour from the distant tower"
         ],
         smell: [
           "coal smoke, fried street food, and horse manure",
           "baking bread, wet stone, and gutter runoff",
           "spiced oil, tanned leather, and sour refuse",
-          "woodsmoke, damp mortar, and sharp vinegar"
+          "woodsmoke, damp mortar, and sharp vinegar",
+          "roasted chestnuts, cheap perfume, and wet wool",
+          "burnt tallow, damp straw, and iron forge smoke",
+          "freshly cut timber, warm ale, and river mud",
+          "salt-cured meat, cabbage broth, and hot dust"
         ],
         air: [
           "the air hangs thick with chimney haze and body warmth",
           "erratic gusts funnel dirt and torn scraps down the lane",
           "heat radiates off sun-baked paving stones even late in the day",
-          "a brisk breeze clears the stench only for a heartbeat"
+          "a brisk breeze clears the stench only for a heartbeat",
+          "narrow walls trap every stray echo between brick and timber",
+          "cool shade drops the temperature sharply the moment you duck inside",
+          "fine ash from nearby chimneys dusts your shoulders as you walk",
+          "damp mist hangs between the overhanging gables"
         ],
         detail: [
           "faded guild placards overlap crookedly on the corner post",
           "chipped stone curbs show deep ruts carved by cart wheels",
           "chalk markings sit hastily drawn beside a bolted side door",
-          "puddles hold oily rainbows near the sunken drain grate"
+          "puddles hold oily rainbows near the sunken drain grate",
+          "a lost leather glove lies trampled flat against the gutter edge",
+          "broken pottery shards glint pale inside a recessed doorway",
+          "fresh whitewash barely hides an old painted warning on the wall",
+          "iron boot-scrapers stand worn smooth outside every second step"
         ]
       },
       "Ship / Deck": {
-        nouns: ["deck", "quarterdeck", "vessel", "hold", "galley"],
+        nouns: ["deck", "quarterdeck", "vessel", "hold", "galley", "forecastle", "cabin", "rigging", "lower deck", "stern"],
         sight: [
           "taut canvas sails billow sharply against a shifting horizon",
           "coiled hemp ropes lie lashed around gleaming brass cleats",
           "white sea spray bursts over the bow rail in quick sheets",
-          "swinging deck lanterns drag slow arcs across slick planking"
+          "swinging deck lanterns drag slow arcs across slick planking",
+          "tarred seams draw straight black ladders down the rolling deck",
+          "dark water rises and falls past the round salt-flecked porthole",
+          "webbed shrouds climb upward into the pale gray mist",
+          "stacked water casks rock subtly inside lashed rope cradles"
         ],
         sound: [
           "heavy timbers groan steadily as the hull rolls with the swell",
           "rigging lines snap and whistle through wooden pulleys",
           "waves slap flat and loud against the tarred hull",
-          "boots thud in practiced rhythm across wet planks"
+          "boots thud in practiced rhythm across wet planks",
+          "an iron rudder chain clanks softly below the stern rail",
+          "canvas cracks like a whip each time the ship turns into wind",
+          "barrels shift with a dull wooden knock inside the lower hold",
+          "a distant lookout calls once through the thick sea air"
         ],
         smell: [
           "sharp brine, wet hemp rope, and black pine tar",
           "salt-crusted oak, damp wool, and bilge water",
           "fish oil, canvas mildew, and sea wind",
-          "cold spray and lingering lantern oil"
+          "cold spray and lingering lantern oil",
+          "salt pork, sour vinegar, and soaked leather",
+          "warm tallow, damp cork, and wet iron",
+          "crisp open ocean and sharp spruce pitch",
+          "stale biscuit dust, brine, and old smoke"
         ],
         air: [
           "stinging salt mist dries quickly across your cheeks and lips",
           "the wind hits hard enough to lean into on the open deck",
           "below the rail, the air feels cramped, damp, and pitching",
-          "every swell lifts your stomach slightly before dropping away"
+          "every swell lifts your stomach slightly before dropping away",
+          "the deck tilts steadily beneath your boots, forcing wide steps",
+          "cold spray slips straight down inside your collar",
+          "sticky salt residue coats every brass latch your fingers find",
+          "the breeze drops suddenly whenever a swell shields the hull"
         ],
         detail: [
           "salt crusts pale inside the grooves between the deck boards",
           "a tarnished bell swings quietly at the rail",
           "stacked barrels strain against crossed lashing ropes",
-          "splintered gouges mark where heavy cargo once broke loose"
+          "splintered gouges mark where heavy cargo once broke loose",
+          "a coiled belaying pin sits worn glassy smooth by constant hands",
+          "chalked tally marks track rations on the hatch coaming",
+          "frayed rope ends whip steadily against the painted bulwark",
+          "dark tar drips dried solid along the base of the mainmast"
         ]
       },
       "Port / Docks": {
-        nouns: ["wharf", "pier", "harbor", "dockside", "quay"],
+        nouns: ["wharf", "pier", "harbor", "dockside", "quay", "jetty", "slipway", "warehouse row", "landing", "breakwater"],
         sight: [
           "tangled masts rise like bare trees behind stacked wooden crates",
           "tarred pilings sink into dark, trash-flecked harbor water",
           "timber cranes angle outward over bobbing fishing skiffs",
-          "lanterns glow hazily through curling belts of coastal fog"
+          "lanterns glow hazily through curling belts of coastal fog",
+          "weathered boathouses tilt slightly over their moss-dark stilts",
+          "flat-bottomed barges crowd tightly along the stone seawall",
+          "bright painted buoys bounce sluggishly beside wet stone steps",
+          "open warehouse doors reveal dim mountains of burlap sacks"
         ],
         sound: [
           "gulls wheel overhead, shrieking over the rattle of cargo chains",
           "heavy hulls thump softly against padded rope fenders",
           "dockhands shout counts back and forth between wagons",
-          "water sloshes hollowly underneath the rotting boardwalk"
+          "water sloshes hollowly underneath the rotting boardwalk",
+          "winch gears click sharply as heavy nets heave upward",
+          "wooden crates scrape roughly over gritty pier planks",
+          "mooring lines creak loud whenever a wake rolls in",
+          "a foghorn moans faintly from beyond the outer breakwater"
         ],
         smell: [
           "rotting kelp, salted fish, and hot pitch",
           "briny harbor water, wet timber, and spilled spice crates",
           "damp rope, iron rust, and coal smoke",
-          "low-tide mud and old herring barrels"
+          "low-tide mud and old herring barrels",
+          "tarred canvas, wet lime, and diesel-thick lantern oil",
+          "cracked shells, damp cedar, and sour bilge",
+          "warm baked flatbread drifting out from a dockside stall",
+          "sharp vinegar, hemp twine, and cold sea wind"
         ],
         air: [
           "muggy salt air settles heavily over your collar",
           "a sharp harbor wind cuts straight down between the warehouses",
           "cold mist beads quietly along metal buckles and straps",
-          "the planks underfoot tremble slightly with each heavy wave"
+          "the planks underfoot tremble slightly with each heavy wave",
+          "slick spray makes the worn dock edges treacherous",
+          "thick coastal haze swallows the far lighthouse beam",
+          "warm afternoon sun bakes a briny sheen off the tarred boards",
+          "the sea breeze shifts constantly between foul and crisp"
         ],
         detail: [
           "slick green algae coats every piling up to the tide line",
           "lost fishing nets hang tangled across a broken bollard",
           "splintered crate lids lie strewn beside a muddy gangplank",
-          "rusted anchor chains trail straight into the opaque water"
+          "rusted anchor chains trail straight into the opaque water",
+          "damp customs chalk marks cross out numbers on every second barrel",
+          "a heap of cracked oyster shells crunches pale beneath the stair",
+          "coiled spare sails lie tied beneath stained oilcloth",
+          "missing board gaps show dark choppy water flickering underneath"
         ]
       },
       "Forest / Swamp": {
-        nouns: ["woodland", "glade", "marsh", "thicket", "mire"],
+        nouns: ["woodland", "glade", "marsh", "thicket", "mire", "bog", "grove", "hollow", "bramble", "bayou"],
         sight: [
           "gnarled branches knit overhead, letting only pale speckles touch the moss",
           "pale mist drifts low between blackened roots and murky pools",
           "tangled undergrowth chokes out every straight line of sight",
-          "broad fronds droop heavy with beads of hanging dew"
+          "broad fronds droop heavy with beads of hanging dew",
+          "silver birches lean starkly against dense walls of dark pine",
+          "fallen trunks lie half-sunk beneath velvet blankets of green moss",
+          "golden shafts of light catch swarms of dancing midges",
+          "blackened tree hollows gape silently along the winding trail"
         ],
         sound: [
           "boots squelch softly in waterlogged leaf litter",
           "insects drone steadily behind curtains of wet brush",
           "a distant branch cracks sharply, followed by sudden quiet",
-          "frogs croak back and forth across the stagnant water"
+          "frogs croak back and forth across the stagnant water",
+          "leaves whisper overhead like rushing surf when the wind lifts",
+          "a startled bird bursts loudly out of the low brambles",
+          "dark water bubbles once quietly beside a sunken root",
+          "woodpeckers tap a faint steady rhythm deep in the shade"
         ],
         smell: [
           "damp earth, crushed pine needles, and decaying leaves",
           "peat mud, green moss, and stagnant marsh water",
           "wild herbs, wet bark, and faint sweetness from hidden rot",
-          "cool rain-soaked loam and sharp cedar sap"
+          "cool rain-soaked loam and sharp cedar sap",
+          "sulfurous swamp gas and crushed ferns",
+          "sweet honeysuckle tangled with thick wet mud",
+          "cold mushrooms, rotting oak, and rain mist",
+          "sharp mint sprouting along the shadowed creek edge"
         ],
         air: [
           "thick, humid air clings stubbornly beneath the canopy",
           "a cool shadow-chill lingers even under bright skies",
           "spongy ground gives slightly with every step you take",
-          "fine cobwebs brush lightly across your brow as you pass"
+          "fine cobwebs brush lightly across your brow as you pass",
+          "heavy dampness makes wool cloaks sag across your shoulders",
+          "still air traps the buzz of insects close around your ears",
+          "mud pulls eagerly at your heels wherever the roots thin out",
+          "cool green shade offers relief from the open glare"
         ],
         detail: [
           "shelf fungi crowd the damp flank of a fallen log",
           "narrow animal tracks vanish straight into a wall of reeds",
           "moss drapes heavily over stone markers half-swallowed by roots",
-          "murky pools sit mirror-still until a ripple widens from below"
+          "murky pools sit mirror-still until a ripple widens from below",
+          "stripped bark marks where something large honed its claws",
+          "pale spiderwebs span neatly between forked twigs like lace",
+          "gnarled cypress knees poke slick and blunt above the water",
+          "bright berries dot a low thorny thicket right along the bend"
         ]
       },
       "Plains / Road": {
-        nouns: ["road", "valley", "meadow", "highway", "stretch of plains"],
+        nouns: ["road", "valley", "meadow", "highway", "stretch of plains", "trail", "steppe", "field", "causeway", "crossroad"],
         sight: [
           "rutted wheel tracks wind out across sweeping waves of grass",
           "bleached fence posts lean unevenly along the dusty verge",
           "a massive sky dominates the horizon with nowhere to hide",
-          "scattered wildflowers speckle the dry shoulders of the trail"
+          "scattered wildflowers speckle the dry shoulders of the trail",
+          "low cloud shadows glide smoothly across distant rolling hills",
+          "lone hedgerows cut neat dark seams across the golden expanse",
+          "dust plumes hang lazily behind any cart moving ahead",
+          "weathered stone bridges vault neatly over sluggish pasture creeks"
         ],
         sound: [
           "tall grass hisses steadily as wind sweeps across the flats",
           "gravel crunches sharply beneath every passing stride",
           "a distant bird cries once from somewhere high overhead",
-          "leather gear creaks steadily in the long silence"
+          "leather gear creaks steadily in the long silence",
+          "crickets pulse in warm overlapping waves along the ditch",
+          "hooves drum softly before a traveler even clears the rise",
+          "dry seed pods rattle briskly in every passing gust",
+          "wind hums lightly along the sagging split-rail fences"
         ],
         smell: [
           "sun-warmed grass, dry dust, and clover",
           "fresh rain blowing in off the distant ridge",
           "crushed sage, damp soil, and faint woodsmoke",
-          "warm hay and dry earth"
+          "warm hay and dry earth",
+          "wild thyme, horse sweat, and road grit",
+          "damp ditch weeds and cooling asphalt-dry clay",
+          "sweet thistle blossoms under hot midday sun",
+          "sharp wet chalk as storm clouds gather west"
         ],
         air: [
           "an open breeze pushes steadily across your shoulders",
           "the air feels wide, crisp, and completely exposed",
           "sunlight beats down unshaded along the packed dirt track",
-          "cool dusk air rises swiftly once the sun dips low"
+          "cool dusk air rises swiftly once the sun dips low",
+          "dry wind whips loose hair steadily across your eyes",
+          "heat shimmers faintly above the compacted gravel lane",
+          "soft evening dew cools the grass blades brushing your boots",
+          "a sudden calm settles across the fields before wind returns"
         ],
         detail: [
           "deep wagon ruts hold dry cracks from the last hard rain",
           "a leaning milestone sits half-choked by creeping weeds",
           "charred rings of stone mark an old roadside camp",
-          "wind-bent bushes cling tightly to the lone rock outcropping"
+          "wind-bent bushes cling tightly to the lone rock outcropping",
+          "a snapped wooden spoke lies half-buried in dried mud",
+          "fluttering cloth strips mark a shallow ford across the creek",
+          "sun-bleached wheel rims lean abandoned beside a tumble-down fence",
+          "flattened patches of grass show where travelers bedded down last night"
         ]
       },
       "Mountain / Pass": {
-        nouns: ["pass", "ridge", "cliffside", "gorge", "high trail"],
+        nouns: ["pass", "ridge", "cliffside", "gorge", "high trail", "saddle", "ledge", "precipice", "crag", "switchback"],
         sight: [
           "sheared granite walls tower straight up into shredded clouds",
           "narrow scree trails cling precariously above a plunging drop",
           "stubborn tufts of alpine scrub wedge themselves into pale rock cracks",
-          "distant peaks glint white beneath blinding glare"
+          "distant peaks glint white beneath blinding glare",
+          "shattered boulders lie wedged awkwardly across the tight ravine",
+          "thin ribbons of waterfall dissolve into mist before reaching bottom",
+          "layered slate tilts sharply upward like broken giant teeth",
+          "low clouds spill silently over the saddle right beside your knees"
         ],
         sound: [
           "biting wind whistles sharply through gaps in the crags",
           "loose shale slides and rattles down the steep slope",
           "your voice vanishes almost instantly into the open drop",
-          "distant stone cracks echoing faintly from the upper shelf"
+          "distant stone cracks echoing faintly from the upper shelf",
+          "ice ticks softly as sunlight warms the shaded rock face",
+          "meltwater rushes white and loud deep inside the cleft below",
+          "cloak hems snap hard like flags in the crosswind",
+          "a lone raven croaks flat and clear off the opposite cliff"
         ],
         smell: [
           "thin crisp air, cold granite, and crushed pine",
           "dry lichen, frost, and wet slate",
           "sharp ozone on the wind before a squall",
-          "clean snowmelt and dry mountain dust"
+          "clean snowmelt and dry mountain dust",
+          "bitter alpine juniper and damp shale",
+          "cold iron mineral and frozen moss",
+          "sharp dry wind stripped clean of every lowland scent",
+          "pale woodsmoke drifting far from a lower camp"
         ],
         air: [
           "thin, bracing air makes every steep climb burn your lungs",
           "gusts shove hard enough to catch cloaks and packs sideways",
           "radiant chill rises steadily off the shaded rock faces",
-          "sunlight feels bright yet oddly powerless against the wind"
+          "sunlight feels bright yet oddly powerless against the wind",
+          "your fingertips go stiff quickly against the exposed stone",
+          "crisp mist turns damp and freezing within a single bend",
+          "dry cold bites sharply straight through woolen gloves",
+          "every step over loose scree shifts subtly beneath your weight"
         ],
         detail: [
           "a weathered cairn of stacked stones marks the blind turn",
           "iron pitons sit rusted flat inside old cracks in the ledge",
           "ice crusts the edges of shallow puddles tucked from the sun",
-          "twisted dwarf pines lean permanently downwind"
+          "twisted dwarf pines lean permanently downwind",
+          "faded paint slashes cling sparingly to wind-scoured boulders",
+          "bleached prayer flags snap raggedly from a split pole",
+          "broken iron wheel bands lie wedged inside the steep gully",
+          "pale alpine lichen stains the sheltered face of each rock slab"
         ]
       },
       "Desert / Wasteland": {
-        nouns: ["expanse", "dune field", "ash plain", "wasteland", "barren flat"],
+        nouns: ["expanse", "dune field", "ash plain", "wasteland", "barren flat", "basin", "badlands", "mesa", "salt flat", "crater"],
         sight: [
           "heat shimmer bends the distant horizon into pale liquid glass",
           "cracked clay flats stretch endlessly beneath a bleached sky",
           "wind-carved ridges rise sharp and bare against low ash drifts",
-          "blackened stubs of dead wood jut thinly from the gray grit"
+          "blackened stubs of dead wood jut thinly from the gray grit",
+          "sweeping dunes cast razor-sharp shadows across the basin",
+          "white salt crusts glitter harshly across the dried lakebed",
+          "jagged ribs of red sandstone pierce the flat haze",
+          "dust devils twist silently across the far edge of the plain"
         ],
         sound: [
           "fine grit hisses steadily across stone and leather",
           "dry wind moans low across empty ruins and hollows",
           "parched earth pops softly beneath heavy boots",
-          "an unsettling stillness swallows everything beyond arm's reach"
+          "an unsettling stillness swallows everything beyond arm's reach",
+          "sand slides down steep dune crests in faint whispering sheets",
+          "dry brush clicks faintly like brittle bone in the gusts",
+          "hot rock ticks softly as the sun climbs higher",
+          "your own canteens slosh loudly against the dead quiet"
         ],
         smell: [
           "dry ash, baked stone, and faint sulfur",
           "sun-scorched dust and bitter alkali",
           "warm sand and brittle, lifeless brush",
-          "sharp charcoal and dry mineral heat"
+          "sharp charcoal and dry mineral heat",
+          "baked clay, salt crust, and dry iron",
+          "parched grass and hot weathered leather",
+          "acrid dust stirred sharp by a dry squall",
+          "faint resin sweating from a stubborn desert shrub"
         ],
         air: [
           "dry air pulls moisture straight off your lips and tongue",
           "suffocating warmth radiates upward from the ground itself",
           "fine dust settles silently into every fold of cloth",
-          "the temperature drops sharply the moment the light fades"
+          "the temperature drops sharply the moment the light fades",
+          "glare burns bright enough to squeeze your eyes nearly shut",
+          "every breath feels warm, chalky, and oddly thin",
+          "hot wind blasts straight off the dunes like an open kiln",
+          "grit works its way swiftly into buckles, boots, and seams"
         ],
         detail: [
           "bleached ribs of some forgotten beast half-sink beneath the sand",
           "shallow ripples freeze across wind-scoured drifts of ash",
           "crusted salt rings outline a dried-up basin",
-          "weathered stone foundations peek barely above the shifting grit"
+          "weathered stone foundations peek barely above the shifting grit",
+          "a sun-split wooden signpost leans blank and bleached",
+          "cracked clay curls upward like dry parchment shavings",
+          "tiny glass-smooth pebbles glint darkly across the windward gravel",
+          "half-buried wagon iron pokes rust-red out of a collapsed drift"
         ]
       }
     };
 
     /* =====================================================================
-       VIBE MODIFIERS (Adjectives + Optional Atmospheric Clauses)
+       VIBE MODIFIERS (DOUBLED: 8 ADJECTIVES + 2 CLOSING NOTES EACH)
        ===================================================================== */
     const VIBE_DATA = {
-      Cold: { adj: ["frost-bitten", "icy", "bitterly cold", "chilled"], note: "Your breath fogs softly in the biting air." },
-      Warm: { adj: ["firelit", "sun-warmed", "amber-lit", "snug"], note: "A gentle warmth softens the edges of the space." },
-      Dark: { adj: ["shadow-choked", "pitch-dark", "dim", "gloomy"], note: "Darkness swallows the far corners almost completely." },
-      Bright: { adj: ["sun-drenched", "gleaming", "crisp", "starkly lit"], note: "Light spills freely across every worn surface." },
-      Ominous: { adj: ["ominous", "brooding", "oppressive", "grim"], note: "An uneasy feeling lingers, as if the place is waiting." },
-      Peaceful: { adj: ["quiet", "still", "sheltered", "tranquil"], note: "For a brief moment, nothing seems to rush you." },
-      Ancient: { adj: ["ancient", "weathered", "time-worn", "forgotten"], note: "Centuries of quiet wear mark every line of the architecture." },
-      "Lived-In": { adj: ["well-worn", "cluttered", "busy", "lived-in"], note: "Small signs of daily habit sit scattered within arm's reach." },
-      Cramped: { adj: ["cramped", "narrow", "tight", "claustrophobic"], note: "There is barely enough space to turn without brushing something." },
-      Cavernous: { adj: ["cavernous", "vaulted", "sweeping", "sprawling"], note: "The ceiling vanishes high overhead, making everything feel small." },
-      Damp: { adj: ["waterlogged", "clammy", "rain-soaked", "damp"], note: "Moisture clings quietly to cloth, wood, and stone alike." },
-      Dry: { adj: ["parched", "brittle", "dusty", "sun-bleached"], note: "Everything looks thirsty enough to crack at a touch." },
-      Ruined: { adj: ["crumbling", "hollowed-out", "abandoned", "ruined"], note: "Collapsed masonry and peeling seams tell of a rough end." },
-      Overgrown: { adj: ["moss-draped", "vine-choked", "overgrown", "tangled"], note: "Wild growth creeps boldly back over straight lines and stone." },
-      Chaotic: { adj: ["chaotic", "heaped", "disorganized", "tangled"], note: "Nothing rests in its proper place." },
-      Sacred: { adj: ["hushed", "solemn", "reverent", "consecrated"], note: "Even a whispered word feels too loud here." },
-      Eerie: { adj: ["uncanny", "tomb-like", "eerie", "unsettling"], note: "Every small sound carries a beat longer than it should." },
-      Wealthy: { adj: ["gilded", "polished", "immaculate", "ornate"], note: "Even the minor fixtures show expensive care." }
+      Cold: {
+        adj: ["frost-bitten", "icy", "bitterly cold", "chilled", "freezing", "numbing", "raw", "glacial"],
+        notes: [
+          "Your breath fogs softly in the biting air.",
+          "Even standing still, the chill worms steadily beneath your cloak."
+        ]
+      },
+      Warm: {
+        adj: ["firelit", "sun-warmed", "amber-lit", "snug", "hearth-warm", "glowing", "toasted", "balmy"],
+        notes: [
+          "A gentle warmth softens the edges of the space.",
+          "The heat wraps quietly around your shoulders, easing the road's tension."
+        ]
+      },
+      Dark: {
+        adj: ["shadow-choked", "pitch-dark", "dim", "gloomy", "murky", "unlit", "ink-dark", "shrouded"],
+        notes: [
+          "Darkness swallows the far corners almost completely.",
+          "Every step beyond your light feels like walking into deep water."
+        ]
+      },
+      Bright: {
+        adj: ["sun-drenched", "gleaming", "crisp", "starkly lit", "radiant", "luminous", "bleached", "airy"],
+        notes: [
+          "Light spills freely across every worn surface.",
+          "There are few shadows here deep enough to hide much."
+        ]
+      },
+      Ominous: {
+        adj: ["ominous", "brooding", "oppressive", "grim", "foreboding", "menacing", "heavy", "sinister"],
+        notes: [
+          "An uneasy feeling lingers, as if the place is waiting.",
+          "Nothing moves, yet the silence feels tightly wound."
+        ]
+      },
+      Peaceful: {
+        adj: ["quiet", "still", "sheltered", "tranquil", "calm", "restful", "gentle", "hushed"],
+        notes: [
+          "For a brief moment, nothing seems to rush you.",
+          "The quiet feels earned, soft, and strangely safe."
+        ]
+      },
+      Ancient: {
+        adj: ["ancient", "weathered", "time-worn", "forgotten", "aged", "moss-bitten", "archaic", "relic-like"],
+        notes: [
+          "Centuries of quiet wear mark every line of the architecture.",
+          "It feels built for hands and customs long since vanished."
+        ]
+      },
+      "Lived-In": {
+        adj: ["well-worn", "cluttered", "busy", "lived-in", "scuffed", "patched", "familiar", "tumbled"],
+        notes: [
+          "Small signs of daily habit sit scattered within arm's reach.",
+          "Someone clearly keeps this place running by steady routine."
+        ]
+      },
+      Cramped: {
+        adj: ["cramped", "narrow", "tight", "claustrophobic", "pinched", "crammed", "hemmed-in", "stifling"],
+        notes: [
+          "There is barely enough space to turn without brushing something.",
+          "Walls and clutter crowd closely around your elbows."
+        ]
+      },
+      Cavernous: {
+        adj: ["cavernous", "vaulted", "sweeping", "sprawling", "towering", "hollow", "echoing", "vast"],
+        notes: [
+          "The ceiling vanishes high overhead, making everything feel small.",
+          "Open air stretches far enough to swallow lantern light whole."
+        ]
+      },
+      Damp: {
+        adj: ["waterlogged", "clammy", "rain-soaked", "damp", "soggy", "sodden", "mildewed", "slick"],
+        notes: [
+          "Moisture clings quietly to cloth, wood, and stone alike.",
+          "Nothing here looks as though it has dried properly in years."
+        ]
+      },
+      Dry: {
+        adj: ["parched", "brittle", "dusty", "sun-bleached", "arid", "chalky", "scorched", "cracked"],
+        notes: [
+          "Everything looks thirsty enough to crack at a touch.",
+          "A puff of grit rises from almost every surface you disturb."
+        ]
+      },
+      Ruined: {
+        adj: ["crumbling", "hollowed-out", "abandoned", "ruined", "collapsed", "broken", "shattered", "decayed"],
+        notes: [
+          "Collapsed masonry and peeling seams tell of a rough end.",
+          "What once stood sturdy now hangs on mostly by habit."
+        ]
+      },
+      Overgrown: {
+        adj: ["moss-draped", "vine-choked", "overgrown", "tangled", "root-split", "ivy-smothered", "wild", "creeping"],
+        notes: [
+          "Wild growth creeps boldly back over straight lines and stone.",
+          "Leaves and roots patiently undo every neat edge."
+        ]
+      },
+      Chaotic: {
+        adj: ["chaotic", "heaped", "disorganized", "tangled", "frantic", "strewn", "jumbled", "messy"],
+        notes: [
+          "Nothing rests in its proper place.",
+          "Every surface looks mid-argument with the one beside it."
+        ]
+      },
+      Sacred: {
+        adj: ["hushed", "solemn", "reverent", "consecrated", "austere", "ceremonial", "blessed", "still"],
+        notes: [
+          "Even a whispered word feels too loud here.",
+          "The space carries a deliberate, watchful stillness."
+        ]
+      },
+      Eerie: {
+        adj: ["uncanny", "tomb-like", "eerie", "unsettling", "ghostly", "spectral", "hollow", "strange"],
+        notes: [
+          "Every small sound carries a beat longer than it should.",
+          "Something feels subtly wrong, though you cannot yet name it."
+        ]
+      },
+      Wealthy: {
+        adj: ["gilded", "polished", "immaculate", "ornate", "plush", "velvet-draped", "opulent", "manicured"],
+        notes: [
+          "Even the minor fixtures show expensive care.",
+          "Everything gleams with money, polish, and quiet pride."
+        ]
+      }
     };
 
     /* =====================================================================
-       QUICK WORD BANK (Copy on Click)
+       QUICK WORD BANK (DOUBLED: 20 WORDS PER CATEGORY = 100 WORDS)
        ===================================================================== */
     const WORD_BANK = [
       {
-        title: "Light & Sky",
-        words: ["Sun-bleached", "Amber", "Hazy", "Leaden", "Bruised", "Firelit", "Shadow-choked", "Gleaming", "Flickering", "Stark"]
+        title: "Light & Atmosphere",
+        words: [
+          "Firelit", "Amber-glowing", "Dim", "Flickering", "Hearth-warm", "Smoky", "Golden", "Sun-drenched", "Gleaming", "Chandelier-lit",
+          "Radiant", "Luminous", "Shadow-choked", "Pale", "Stark", "Hazy", "Leaden", "Bruised", "Sterile", "Echoing"
+        ]
       },
       {
-        title: "Textures & Surfaces",
-        words: ["Rutted", "Jagged", "Waterlogged", "Slick", "Splintered", "Flagstone", "Velvet-draped", "Scarred", "Pockmarked", "Warped"]
+        title: "Walls, Floors & Textures",
+        words: [
+          "Creaking", "Scarred", "Warped", "Rough-hewn", "Soot-stained", "Splintered", "Sagging", "Knotty", "Flagstone", "Inlaid",
+          "Vaulting", "Pillared", "Cracked", "Velvet-draped", "Plush", "Embroidered", "Rutted", "Jagged", "Waterlogged", "Slick"
+        ]
       },
       {
         title: "Space & Clutter",
-        words: ["Cavernous", "Vaulted", "Crammed", "Labyrinthine", "Austere", "Sweeping", "Choked", "Sprawling", "Exposed", "Hollow"]
+        words: [
+          "Crammed", "Chaotic", "Labyrinthine", "Heaped", "Cluttered", "Narrow", "Choked", "Disorganized", "Claustrophobic", "Immaculate",
+          "Sparse", "Austere", "Symmetrical", "Orderly", "Spotless", "Stripped-bare", "Cavernous", "Sweeping", "Sprawling", "Towering"
+        ]
       },
       {
         title: "Air & Smell",
-        words: ["Briny", "Musty", "Cedar-scented", "Acrid", "Stagnant", "Sulfurous", "Crisp", "Muggy", "Stifling", "Copper-tinged"]
+        words: [
+          "Cedar-scented", "Spiced", "Beeswax", "Yeasty", "Floral", "Crisp", "Leathery", "Roasted", "Perfumed", "Musty",
+          "Stale", "Mildewed", "Stagnant", "Acrid", "Greasy", "Copper-tinged", "Stuffy", "Briny", "Sulfurous", "Muggy"
+        ]
       },
       {
-        title: "Wear & Age",
-        words: ["Weathered", "Sagging", "Salt-crusted", "Moss-draped", "Cobweb-shrouded", "Crumbling", "Threadbare", "Ink-stained", "Sunken", "Peeling"]
+        title: "Wear, Age & Ruin",
+        words: [
+          "Scuffed", "Well-worn", "Dusty", "Grease-slicked", "Ink-stained", "Nicked", "Patched", "Lived-in", "Faded", "Threadbare",
+          "Moth-eaten", "Tattered", "Cobweb-shrouded", "Rotting", "Crumbling", "Water-damaged", "Abandoned", "Peeling", "Hollowed-out", "Salt-crusted"
+        ]
       }
     ];
 
@@ -1374,7 +1737,7 @@
       }
 
       if (!respectLocks || !state.locks.note) {
-        const notePool = activeVibes.map(v => VIBE_DATA[v]?.note).filter(Boolean);
+        const notePool = activeVibes.flatMap(v => (VIBE_DATA[v]?.notes || []));
         newBeats.note = notePool.length ? pick(notePool) : "";
       }
 
