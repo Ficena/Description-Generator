@@ -1,1070 +1,1590 @@
-```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ficena Descriptor Helper</title>
-  <script src="https://cdn.tailwindcss.com"></script>
+  <title>Ficena — Descriptor Helper</title>
   <style>
     :root {
-      --bg-deep: #0d1424;
-      --panel-bg: #152038;
-      --panel-elev: #1b2946;
+      --bg: #0d1424;
+      --bg-panel: #152038;
+      --bg-card: #1b2946;
+      --bg-input: #0f182b;
+      --border: #2a3b60;
+      --border-soft: rgba(200, 162, 82, 0.35);
       --gold: #c8a252;
-      --gold-bright: #e6c67c;
-      --gold-dim: #3a352a;
-      --border-subtle: #283655;
-      --text-cream: #f4ebd9;
-      --text-main: #d8dee9;
-      --text-muted: #92a0ba;
+      --gold-bright: #e0be73;
+      --gold-dim: rgba(200, 162, 82, 0.16);
+      --text: #e9edf5;
+      --cream: #f4ebd0;
+      --muted: #93a3c0;
+      --danger: #d96b6b;
+      --radius: 12px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      --font-serif: Georgia, "Times New Roman", serif;
     }
 
-    * { box-sizing: border-box; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Inter", sans-serif;
-      background-color: var(--bg-deep);
-      color: var(--text-main);
+      background: radial-gradient(circle at top right, #162340 0%, var(--bg) 52%);
+      color: var(--text);
+      font-family: var(--font-sans);
       min-height: 100vh;
-      background-image:
-        radial-gradient(circle at 12% 8%, rgba(200, 162, 82, 0.08), transparent 36%),
-        radial-gradient(circle at 88% 92%, rgba(200, 162, 82, 0.06), transparent 40%);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
     }
 
-    .font-serif-ficena {
-      font-family: Georgia, "Times New Roman", serif;
+    /* Top Header */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px 24px;
+      background: rgba(13, 20, 36, 0.92);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(8px);
+    }
+
+    .brand h1 {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      color: var(--cream);
+      letter-spacing: 0.02em;
+    }
+
+    .brand span {
+      font-size: 0.8rem;
+      color: var(--gold);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    .top-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Buttons */
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.05s ease;
+    }
+
+    .btn:hover {
+      background: #233559;
+      border-color: var(--border-soft);
+    }
+
+    .btn:active { transform: translateY(1px); }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--gold), #b18b3b);
+      color: #0d1424;
+      border-color: var(--gold-bright);
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+    }
+
+    .btn-sm {
+      font-size: 0.76rem;
+      padding: 5px 10px;
+      border-radius: 7px;
+    }
+
+    .btn-danger {
+      color: #f0a4a4;
+      border-color: rgba(217, 107, 107, 0.35);
+    }
+
+    .btn-danger:hover {
+      background: rgba(217, 107, 107, 0.15);
+      border-color: var(--danger);
+    }
+
+    /* Main Layout */
+    .layout {
+      display: grid;
+      grid-template-columns: 330px minmax(0, 1fr);
+      gap: 20px;
+      max-width: 1420px;
+      margin: 0 auto;
+      padding: 20px 24px 40px;
+      align-items: start;
     }
 
     .panel {
-      background: var(--panel-bg);
-      border: 1px solid var(--border-subtle);
-      border-radius: 12px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
     }
 
-    .readaloud-card {
-      background: linear-gradient(180deg, rgba(27, 41, 70, 0.92), rgba(18, 28, 49, 0.96));
-      border: 1px solid rgba(200, 162, 82, 0.55);
-      border-radius: 14px;
-      box-shadow:
-        0 0 0 1px rgba(58, 53, 42, 0.6) inset,
-        0 14px 36px rgba(0, 0, 0, 0.45);
+    /* Sidebar & Collapsible Sections */
+    .sidebar {
+      position: sticky;
+      top: 84px;
+      max-height: calc(100vh - 104px);
+      overflow-y: auto;
+      scrollbar-width: thin;
+      scrollbar-color: var(--border) transparent;
+    }
+
+    .filter-section {
+      border-bottom: 1px solid rgba(42, 59, 96, 0.7);
+      padding: 12px 0;
+    }
+
+    .filter-section:first-child { padding-top: 0; }
+    .filter-section:last-of-type { border-bottom: none; padding-bottom: 6px; }
+
+    .section-toggle {
+      width: 100%;
+      background: none;
+      border: none;
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      cursor: pointer;
+      padding: 4px 0;
+      text-align: left;
+    }
+
+    .section-toggle-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .chevron {
+      width: 16px;
+      height: 16px;
+      color: var(--gold);
+      transition: transform 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .filter-section.collapsed .chevron {
+      transform: rotate(-90deg);
+    }
+
+    .section-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-badge {
+      font-size: 0.7rem;
+      color: var(--cream);
+      background: var(--gold-dim);
+      border: 1px solid var(--border-soft);
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-weight: 600;
+      text-transform: none;
+      letter-spacing: 0;
+    }
+
+    .mini-reset {
+      font-size: 0.72rem;
+      color: var(--muted);
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 2px 4px;
+    }
+
+    .mini-reset:hover { color: var(--gold-bright); text-decoration: underline; }
+
+    .section-body {
+      margin-top: 10px;
+      display: block;
+    }
+
+    .filter-section.collapsed .section-body {
+      display: none;
+    }
+
+    .env-group-label {
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--muted);
+      margin: 10px 0 6px;
+    }
+
+    .env-group-label:first-child { margin-top: 0; }
+
+    /* Chips */
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
     }
 
     .chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 6px 11px;
-      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-input);
+      color: var(--text);
       font-size: 0.78rem;
-      font-weight: 500;
-      background: rgba(13, 20, 36, 0.65);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-main);
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 8px;
       cursor: pointer;
-      transition: all 0.16s ease;
+      transition: all 0.14s ease;
       user-select: none;
     }
 
     .chip:hover {
-      border-color: rgba(200, 162, 82, 0.6);
-      color: var(--text-cream);
-      background: rgba(200, 162, 82, 0.12);
+      border-color: var(--border-soft);
+      color: var(--cream);
     }
 
     .chip.active {
-      background: rgba(200, 162, 82, 0.2);
+      background: var(--gold-dim);
       border-color: var(--gold);
       color: var(--gold-bright);
-      box-shadow: 0 0 0 1px rgba(200, 162, 82, 0.25) inset;
     }
 
-    .btn-primary {
-      background: linear-gradient(180deg, #d7b261, #b38c3e);
-      color: #0d1424;
-      font-weight: 700;
-      border: 1px solid #f0d592;
-      border-radius: 10px;
-      transition: all 0.16s ease;
-      box-shadow: 0 6px 18px rgba(200, 162, 82, 0.22);
-    }
-
-    .btn-primary:hover {
-      filter: brightness(1.08);
-      transform: translateY(-1px);
-    }
-
-    .btn-secondary {
-      background: rgba(13, 20, 36, 0.7);
-      border: 1px solid var(--gold-dim);
-      color: var(--text-cream);
+    /* Segmented Detail Selector */
+    .seg {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
       border-radius: 8px;
-      transition: all 0.16s ease;
+      padding: 3px;
     }
 
-    .btn-secondary:hover {
-      border-color: var(--gold);
-      background: rgba(200, 162, 82, 0.14);
-    }
-
-    .seg-btn {
-      flex: 1;
-      padding: 7px 8px;
-      font-size: 0.76rem;
+    .seg button {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.78rem;
       font-weight: 600;
-      color: var(--text-muted);
+      padding: 7px 6px;
       border-radius: 6px;
-      transition: all 0.15s ease;
       cursor: pointer;
     }
 
-    .seg-btn.active {
-      background: rgba(200, 162, 82, 0.22);
+    .seg button.active {
+      background: var(--gold-dim);
       color: var(--gold-bright);
-      border: 1px solid rgba(200, 162, 82, 0.55);
+      border: 1px solid var(--border-soft);
     }
 
-    .sense-beat {
-      background: rgba(13, 20, 36, 0.52);
-      border: 1px solid rgba(40, 54, 85, 0.85);
+    .sidebar-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .sidebar-actions-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    /* Main Content Column */
+    .main-col {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      min-width: 0;
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .panel-title {
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+      color: var(--cream);
+    }
+
+    .active-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .active-tag {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      color: var(--gold-bright);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    /* Read-Aloud Output Box */
+    .read-aloud {
+      background: linear-gradient(145deg, #10192d, #162441);
+      border: 1px solid var(--border-soft);
       border-radius: 10px;
+      padding: 20px 22px;
+      font-family: var(--font-serif);
+      font-size: 1.18rem;
+      line-height: 1.65;
+      color: var(--cream);
+      min-height: 98px;
+      display: flex;
+      align-items: center;
+    }
+
+    .output-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+      align-items: center;
+    }
+
+    .copy-feedback {
+      font-size: 0.78rem;
+      color: var(--gold-bright);
+      margin-left: auto;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+
+    .copy-feedback.show { opacity: 1; }
+
+    /* Sensory Beats Grid */
+    .beats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .beat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
       transition: border-color 0.15s ease;
     }
 
-    .sense-beat.locked {
-      border-color: rgba(200, 162, 82, 0.7);
+    .beat-card.locked {
+      border-color: var(--gold);
       background: rgba(200, 162, 82, 0.08);
     }
 
-    .word-chip {
-      padding: 4px 9px;
-      border-radius: 6px;
-      font-size: 0.75rem;
-      background: rgba(13, 20, 36, 0.75);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-main);
-      cursor: pointer;
-      transition: all 0.14s ease;
+    .beat-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--gold);
     }
 
-    .word-chip:hover {
+    .beat-text {
+      font-size: 0.88rem;
+      color: var(--text);
+      line-height: 1.45;
+    }
+
+    .pin-btn {
+      background: none;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      border-radius: 6px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 2px 7px;
+      cursor: pointer;
+    }
+
+    .pin-btn:hover { color: var(--cream); border-color: var(--border-soft); }
+    .beat-card.locked .pin-btn {
+      background: var(--gold-dim);
       border-color: var(--gold);
       color: var(--gold-bright);
-      transform: translateY(-1px);
     }
 
-    .toast {
-      position: fixed;
-      bottom: 22px;
-      right: 22px;
-      background: #1b2946;
-      border: 1px solid var(--gold);
-      color: var(--text-cream);
-      padding: 10px 16px;
+    /* Word Bank */
+    .bank-hint {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .bank-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
+    .bank-group {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
       border-radius: 10px;
-      font-size: 0.82rem;
-      font-weight: 500;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
-      opacity: 0;
-      transform: translateY(10px);
-      pointer-events: none;
-      transition: all 0.22s ease;
-      z-index: 100;
+      padding: 12px;
     }
 
-    .toast.show {
-      opacity: 1;
-      transform: translateY(0);
+    .bank-group h3 {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--gold);
+      margin-bottom: 8px;
     }
 
-    /* Subtle scrollbar */
-    ::-webkit-scrollbar { width: 8px; height: 8px; }
-    ::-webkit-scrollbar-track { background: #0d1424; }
-    ::-webkit-scrollbar-thumb { background: #283655; border-radius: 4px; }
-    ::-webkit-scrollbar-thumb:hover { background: #3a4d75; }
+    .word-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .word-pill {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 0.76rem;
+      padding: 4px 8px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
+
+    .word-pill:hover {
+      border-color: var(--gold);
+      color: var(--gold-bright);
+    }
+
+    /* Saved Favorites */
+    .saved-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .saved-item {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .saved-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.74rem;
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    .saved-text {
+      font-family: var(--font-serif);
+      font-size: 0.96rem;
+      color: var(--cream);
+      line-height: 1.5;
+    }
+
+    .saved-actions {
+      display: flex;
+      gap: 6px;
+    }
+
+    .empty-msg {
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    @media (max-width: 920px) {
+      .layout {
+        grid-template-columns: 1fr;
+        padding: 14px;
+      }
+      .sidebar {
+        position: static;
+        max-height: none;
+      }
+      .topbar {
+        padding: 12px 14px;
+        flex-wrap: wrap;
+      }
+    }
   </style>
 </head>
-<body class="pb-12">
+<body>
 
-  <!-- Header Bar -->
-  <header class="border-b border-[#283655] bg-[#0f182c]/90 backdrop-blur sticky top-0 z-30">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-      <div>
-        <h1 class="font-serif-ficena text-2xl sm:text-3xl font-bold tracking-wide text-[#f4ebd9] flex items-center gap-2.5">
-          <span class="inline-block w-2.5 h-2.5 rounded-full bg-[#c8a252] shadow-[0_0_10px_#c8a252]"></span>
-          Ficena Descriptor Helper
-        </h1>
-        <p class="text-xs sm:text-sm text-[#92a0ba] mt-0.5">
-          Instant sensory scene descriptions for your tabletop sessions
-        </p>
-      </div>
-      <div class="flex items-center gap-2.5">
-        <button id="randomizeAllBtn" type="button" class="btn-secondary px-3.5 py-2 text-xs sm:text-sm font-semibold flex items-center gap-1.5">
-          <span>🎲</span> Randomize All
-        </button>
-        <button id="clearFiltersBtn" type="button" class="btn-secondary px-3.5 py-2 text-xs sm:text-sm font-semibold">
-          Clear Filters
-        </button>
-      </div>
+  <header class="topbar">
+    <div class="brand">
+      <h1>Ficena Descriptor Helper</h1>
+      <span>Read-Aloud Scene &amp; Sensory Builder</span>
+    </div>
+    <div class="top-actions">
+      <button class="btn btn-sm" id="expandAllBtn" type="button">Expand Filters</button>
+      <button class="btn btn-sm" id="collapseAllBtn" type="button">Collapse Filters</button>
     </div>
   </header>
 
-  <!-- Main Workspace -->
-  <main class="max-w-7xl mx-auto px-4 sm:px-6 mt-6 grid grid-cols-1 lg:grid-cols-[320px_1fr] gap-6 items-start">
+  <main class="layout">
+    <!-- Left Collapsible Filter Sidebar -->
+    <aside class="panel sidebar" aria-label="Scene Filters">
 
-    <!-- Left Sidebar: Filters -->
-    <aside class="panel p-5 space-y-5 lg:sticky lg:top-[92px]">
-      <!-- 1. Environment -->
-      <section>
-        <div class="flex items-center justify-between mb-2.5">
-          <h2 class="text-xs font-bold uppercase tracking-wider text-[#c8a252]">Environment</h2>
-          <button id="envResetBtn" type="button" class="text-[11px] text-[#92a0ba] hover:text-[#e6c67c]">Reset</button>
+      <!-- Environment -->
+      <section class="filter-section" data-section="environment">
+        <div class="section-toggle" role="button" tabindex="0" aria-expanded="true">
+          <div class="section-toggle-left">
+            <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+            <span>Environment</span>
+          </div>
+          <div class="section-meta">
+            <span class="section-badge" id="envBadge">Home / Interior</span>
+            <button class="mini-reset" id="envResetBtn" type="button">Reset</button>
+          </div>
         </div>
-        <div id="envChips" class="flex flex-wrap gap-1.5"></div>
+        <div class="section-body" id="envContainer"></div>
       </section>
 
-      <!-- 2. Basic Vibe / Core Words -->
-      <section>
-        <div class="flex items-center justify-between mb-2.5">
-          <h2 class="text-xs font-bold uppercase tracking-wider text-[#c8a252]">Basic Vibe / Core Words</h2>
-          <button id="vibeClearBtn" type="button" class="text-[11px] text-[#92a0ba] hover:text-[#e6c67c]">Clear</button>
+      <!-- Core Vibes -->
+      <section class="filter-section" data-section="vibes">
+        <div class="section-toggle" role="button" tabindex="0" aria-expanded="true">
+          <div class="section-toggle-left">
+            <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+            <span>Core Vibes</span>
+          </div>
+          <div class="section-meta">
+            <span class="section-badge" id="vibesBadge">2 selected</span>
+            <button class="mini-reset" id="vibesResetBtn" type="button">Clear</button>
+          </div>
         </div>
-        <div id="vibeChips" class="flex flex-wrap gap-1.5"></div>
+        <div class="section-body">
+          <div class="chips" id="vibeChips"></div>
+        </div>
       </section>
 
-      <!-- 3. Focus Senses -->
-      <section>
-        <div class="flex items-center justify-between mb-2.5">
-          <h2 class="text-xs font-bold uppercase tracking-wider text-[#c8a252]">Focus Senses</h2>
-          <button id="sensesAllBtn" type="button" class="text-[11px] text-[#92a0ba] hover:text-[#e6c67c]">All On</button>
+      <!-- Focus Senses -->
+      <section class="filter-section" data-section="senses">
+        <div class="section-toggle" role="button" tabindex="0" aria-expanded="true">
+          <div class="section-toggle-left">
+            <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+            <span>Focus Senses</span>
+          </div>
+          <div class="section-meta">
+            <span class="section-badge" id="sensesBadge">All</span>
+            <button class="mini-reset" id="sensesResetBtn" type="button">All</button>
+          </div>
         </div>
-        <div id="senseChips" class="flex flex-wrap gap-1.5"></div>
+        <div class="section-body">
+          <div class="chips" id="senseChips"></div>
+        </div>
       </section>
 
-      <!-- 4. Detail Level -->
-      <section>
-        <h2 class="text-xs font-bold uppercase tracking-wider text-[#c8a252] mb-2">Detail Level</h2>
-        <div id="detailSeg" class="flex gap-1 p-1 rounded-lg bg-[#0d1424] border border-[#283655]">
-          <button type="button" class="seg-btn" data-detail="concise">Concise</button>
-          <button type="button" class="seg-btn active" data-detail="rich">Rich</button>
-          <button type="button" class="seg-btn" data-detail="vivid">Vivid</button>
+      <!-- Detail Level -->
+      <section class="filter-section" data-section="detail">
+        <div class="section-toggle" role="button" tabindex="0" aria-expanded="true">
+          <div class="section-toggle-left">
+            <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+            <span>Detail Level</span>
+          </div>
+          <div class="section-meta">
+            <span class="section-badge" id="detailBadge">Balanced</span>
+          </div>
         </div>
-        <p id="detailHint" class="text-[11px] text-[#92a0ba] mt-1.5">
-          1 cohesive paragraph weaving selected senses.
-        </p>
+        <div class="section-body">
+          <div class="seg" id="detailSeg">
+            <button type="button" data-detail="punchy">Punchy</button>
+            <button type="button" class="active" data-detail="balanced">Balanced</button>
+            <button type="button" data-detail="rich">Rich</button>
+          </div>
+        </div>
       </section>
 
-      <!-- 5. Primary CTA -->
-      <button id="generateBtn" type="button" class="btn-primary w-full py-3 px-4 text-sm flex items-center justify-center gap-2 cursor-pointer">
-        <span>✨</span> Generate Description
-      </button>
+      <div class="sidebar-actions">
+        <button class="btn btn-primary" id="generateBtn" type="button">Generate Description</button>
+        <div class="sidebar-actions-row">
+          <button class="btn btn-sm" id="rerollUnlockedBtn" type="button">Re-roll Unlocked</button>
+          <button class="btn btn-sm" id="clearLocksBtn" type="button">Unlock All</button>
+        </div>
+      </div>
     </aside>
 
-    <!-- Main Content Area -->
-    <div class="space-y-6 min-w-0">
+    <!-- Right Main Workspace -->
+    <section class="main-col">
 
-      <!-- 1. Generated Scene Card -->
-      <section class="readaloud-card p-5 sm:p-6">
-        <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#3a352a]">
-          <div>
-            <span class="text-[11px] uppercase tracking-[0.14em] font-bold text-[#c8a252]">Read-Aloud Box</span>
-            <h2 id="sceneTitle" class="font-serif-ficena text-xl sm:text-2xl text-[#f4ebd9] font-semibold mt-0.5">
-              Interior / Room
-            </h2>
-          </div>
-          <div id="activeFilterBadges" class="flex flex-wrap gap-1.5"></div>
+      <!-- Read-Aloud Output Panel -->
+      <div class="panel">
+        <div class="panel-header">
+          <h2 class="panel-title">Read-Aloud Description</h2>
+          <div class="active-tags" id="activeTags"></div>
         </div>
 
-        <!-- Synthesized Prose -->
-        <div class="my-5 p-4 sm:p-5 rounded-xl bg-[#0d1424]/70 border border-[#3a352a]/80">
-          <p id="generatedProse" class="font-serif-ficena text-base sm:text-lg leading-relaxed text-[#f4ebd9]"></p>
+        <div class="read-aloud" id="outputText"></div>
+
+        <div class="output-actions">
+          <button class="btn btn-sm" id="copyBtn" type="button">Copy Text</button>
+          <button class="btn btn-sm" id="saveBtn" type="button">Save Favorite</button>
+          <span class="copy-feedback" id="copyFeedback">Copied!</span>
         </div>
 
-        <!-- Individual Sensory Beats with Lock/Pin -->
-        <div class="space-y-2.5 mb-5">
-          <div class="flex items-center justify-between">
-            <h3 class="text-xs font-bold uppercase tracking-wider text-[#92a0ba]">
-              Sensory Breakdown <span class="font-normal text-[11px]">(Lock a sense to keep it when re-rolling)</span>
-            </h3>
-          </div>
-          <div id="sensoryBeats" class="grid grid-cols-1 gap-2"></div>
-        </div>
+        <div class="beats-grid" id="beatsGrid"></div>
+      </div>
 
-        <!-- Action Bar -->
-        <div class="flex flex-wrap items-center gap-2.5 pt-4 border-t border-[#3a352a]">
-          <button id="rerollUnlockedBtn" type="button" class="btn-primary px-4 py-2 text-xs sm:text-sm flex items-center gap-1.5 cursor-pointer">
-            <span>🎲</span> Re-roll Unlocked
-          </button>
-          <button id="copyReadAloudBtn" type="button" class="btn-secondary px-4 py-2 text-xs sm:text-sm font-semibold">
-            Copy Read-Aloud
-          </button>
-          <button id="saveFavoriteBtn" type="button" class="btn-secondary px-4 py-2 text-xs sm:text-sm font-semibold">
-            ★ Save to Favorites
-          </button>
+      <!-- Quick Word Bank -->
+      <div class="panel">
+        <div class="panel-header">
+          <h2 class="panel-title">Quick Word Bank</h2>
+          <span class="bank-hint">Click any word to copy it on the fly</span>
         </div>
-      </section>
+        <div class="bank-grid" id="wordBankGrid"></div>
+      </div>
 
-      <!-- 2. Quick Word Bank Chips -->
-      <section class="panel p-5">
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-          <div>
-            <h2 class="font-serif-ficena text-lg font-semibold text-[#f4ebd9]">Quick Word Bank</h2>
-            <p class="text-xs text-[#92a0ba]">Click any descriptor word to copy it straight to your clipboard.</p>
-          </div>
+      <!-- Saved Favorites -->
+      <div class="panel">
+        <div class="panel-header">
+          <h2 class="panel-title">Saved Read-Alouds</h2>
+          <button class="btn btn-sm btn-danger" id="clearSavedBtn" type="button">Clear All</button>
         </div>
-        <div id="wordBankContainer" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
-      </section>
+        <div class="saved-list" id="savedList"></div>
+      </div>
 
-      <!-- 3. Saved Scenes / Session History -->
-      <section class="panel p-5">
-        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
-          <div>
-            <h2 class="font-serif-ficena text-lg font-semibold text-[#f4ebd9]">Saved Scenes &amp; Session History</h2>
-            <p class="text-xs text-[#92a0ba]">Stored locally in your browser for quick mid-session recall.</p>
-          </div>
-          <button id="clearSavedBtn" type="button" class="text-xs text-rose-300 hover:text-rose-200 underline cursor-pointer">
-            Clear All
-          </button>
-        </div>
-
-        <div class="flex flex-col sm:flex-row gap-2 mb-4">
-          <input id="sceneLabelInput" type="text"
-            placeholder="Optional label (e.g., Dockside Warehouse, Balderk Cottage Basement)..."
-            class="flex-1 px-3.5 py-2 rounded-lg bg-[#0d1424] border border-[#283655] text-sm text-[#f4ebd9] placeholder-[#6f7e99] focus:outline-none focus:border-[#c8a252]" />
-          <button id="saveLabeledBtn" type="button" class="btn-secondary px-4 py-2 text-xs sm:text-sm font-semibold whitespace-nowrap">
-            Save Current Scene
-          </button>
-        </div>
-
-        <div id="savedScenesList" class="space-y-3"></div>
-      </section>
-    </div>
+    </section>
   </main>
 
-  <div id="toast" class="toast" role="status" aria-live="polite">Copied to clipboard</div>
-
   <script>
-    // =========================================================================
-    // DATA: Environments, Vibes, Senses, Phrases & Word Bank
-    // =========================================================================
-    const ENVIRONMENTS = [
-      { id: "interior", label: "Interior / Room", noun: "room" },
-      { id: "cave", label: "Cave / Dungeon", noun: "cavern" },
-      { id: "forest", label: "Forest / Woods", noun: "woodland" },
-      { id: "ship", label: "Ship / Port", noun: "deck" },
-      { id: "tavern", label: "Tavern / Inn", noun: "common room" },
-      { id: "city", label: "City / Street", noun: "street" },
-      { id: "temple", label: "Temple / Shrine", noun: "sanctum" },
-      { id: "ruins", label: "Ruins / Camp", noun: "ruins" }
+    /* =====================================================================
+       ENVIRONMENT GROUPS (12 Clean Categories)
+       ===================================================================== */
+    const ENV_GROUPS = [
+      {
+        label: "Indoors & Underground",
+        items: ["Home / Interior", "Tavern / Inn", "Temple / Shrine", "Dungeon / Sewer", "Cave / Mine"]
+      },
+      {
+        label: "Settlements & Transit",
+        items: ["City / Street", "Ship / Deck", "Port / Docks"]
+      },
+      {
+        label: "Wilderness & Travel",
+        items: ["Forest / Swamp", "Plains / Road", "Mountain / Pass", "Desert / Wasteland"]
+      }
     ];
 
+    const ALL_ENVS = ENV_GROUPS.flatMap(g => g.items);
+
     const VIBES = [
-      { id: "dark", label: "Dark" },
-      { id: "cold", label: "Cold" },
-      { id: "scary", label: "Scary / Eerie" },
-      { id: "warm", label: "Warm" },
-      { id: "cozy", label: "Cozy" },
-      { id: "bright", label: "Bright" },
-      { id: "damp", label: "Damp / Wet" },
-      { id: "dry", label: "Dry / Dusty" },
-      { id: "grand", label: "Grand / Vaulted" },
-      { id: "cramped", label: "Cramped / Cluttered" },
-      { id: "abandoned", label: "Abandoned / Old" },
-      { id: "livedin", label: "Lived-In / Busy" },
-      { id: "sacred", label: "Sacred / Peaceful" },
-      { id: "chaotic", label: "Chaotic / Tense" }
+      "Cold", "Warm", "Dark", "Bright", "Ominous", "Peaceful",
+      "Ancient", "Lived-In", "Cramped", "Cavernous", "Damp", "Dry",
+      "Ruined", "Overgrown", "Chaotic", "Sacred", "Eerie", "Wealthy"
     ];
 
     const SENSES = [
-      { id: "sight", label: "Sight & Light", icon: "👁" },
-      { id: "sound", label: "Sound", icon: "👂" },
-      { id: "smell", label: "Smell", icon: "👃" },
-      { id: "touch", label: "Touch & Texture", icon: "✋" },
-      { id: "mood", label: "Mood", icon: "✨" }
+      { id: "sight", label: "Sight" },
+      { id: "sound", label: "Sound" },
+      { id: "smell", label: "Smell" },
+      { id: "air", label: "Air & Touch" },
+      { id: "detail", label: "Detail" }
     ];
 
-    // Environment-specific prose beats (fallback base + blended with vibes)
-    const ENV_BEATS = {
-      interior: {
+    /* =====================================================================
+       SENSORY DATA BY ENVIRONMENT
+       ===================================================================== */
+    const ENV_DATA = {
+      "Home / Interior": {
+        nouns: ["room", "study", "hall", "parlor", "chamber", "cottage interior"],
         sight: [
-          "Shadow-choked corners swallow the weak light along warped paneling and dusty rafters.",
-          "Tall shutters slice the gloom into narrow blades across scarred floorboards.",
-          "Flickering candlelight throws amber, trembling silhouettes across the stone-and-plaster walls."
+          "thin shafts of light slice across dust-hung furniture",
+          "flickering candlelight stretches long shadows over the wainscoting",
+          "faded tapestries sag along warped plaster walls",
+          "polished floorboards catch the amber glow from the hearth"
         ],
         sound: [
-          "Underneath your boots, warped floorboards groan and snap in the stifling silence.",
-          "A faint rhythmic ticking and the hush of settling dust fill the room.",
-          "Distant footsteps drift through the ceiling timbers before fading into a hollow quiet."
+          "floorboards creak sharply beneath every shift in weight",
+          "a tall clock ticks steadily in the corner",
+          "wind rattles loosely inside the windowpanes",
+          "the kettle murmurs softly on a cooling grate"
         ],
         smell: [
-          "The air hangs thick with stale mildew and the faint, copper-tinged sting of old iron.",
-          "Cedar-scented dust mingles with cold tallow, beeswax, and old parchment.",
-          "Musty upholstery and dry woodsmoke linger softly in every corner."
+          "old parchment, beeswax, and dry cedar",
+          "stale hearth smoke and lingering herbs",
+          "damp wool, polished oak, and faint mildew",
+          "spiced tea and warm tallow"
         ],
-        touch: [
-          "A drafty chill clings to the walls, raising gooseflesh along your forearms.",
-          "Slick grime coats the brass latch while grit crunches softly underfoot.",
-          "The floorboards dip slightly under your weight, dry and brittle with age."
+        air: [
+          "drafts slip quietly beneath the doorframe",
+          "the air sits close and still, holding onto the day's warmth",
+          "a faint chill clings to the stonework near the hearth",
+          "dust tickles the back of your throat with every breath"
         ],
-        mood: [
-          "The room feels tomb-like and watchful, as if it remembers who walked here last.",
-          "An unhurried stillness settles over the space, quiet yet taut with unseen history.",
-          "There is a brooding, liminal weight here—neither welcoming nor openly hostile."
+        detail: [
+          "a half-burned candle sits melted into its brass dish",
+          "the rug is worn threadbare in a neat path toward the desk",
+          "scuffed boot prints stop just short of the threshold",
+          "stacks of leaning books crowd the corner sill"
         ]
       },
-      cave: {
+      "Tavern / Inn": {
+        nouns: ["common room", "tavern", "taproom", "hearth room", "inn hall"],
         sight: [
-          "Rough-hewn stone and jagged stalactites disappear into pitch-black vaults overhead.",
-          "Dappled, phosphorescent moss paints pale blue bruises across the damp cave walls.",
-          "Torchlight catches wet mica seams and cavernous fissures cutting deep into the dark."
+          "lantern light glows thick through hanging pipe smoke",
+          "mismatched tables crowd shoulder to shoulder around a blackened hearth",
+          "chalkboard menus hang crookedly behind the scarred bar",
+          "condensation beads down tall mugs beside flickering stubs of wax"
         ],
         sound: [
-          "Steady droplets plink into unseen pools, echoing hollowly down the narrow gallery.",
-          "A low, subterranean rumble sighs through tight cracks in the bedrock.",
-          "Loose scree clatters softly beneath your boots, amplified by the vaulted rock."
+          "overlapping murmurs swell into sudden bursts of laughter",
+          "ceramic plates clatter against heavy wooden trays",
+          "a lone fiddle scrapes out a lively tune near the fire",
+          "chair legs grind roughly across sticky floorboards"
         ],
         smell: [
-          "Sharp petrichor, damp limestone, and a faint sulfurous tang rise from the depths.",
-          "Acrid mineral dust and stagnant, waterlogged earth coat the back of your throat.",
-          "The air carries the heavy chill of iron-rich stone and ancient moss."
+          "roasted meat, spilled ale, and charred firewood",
+          "yeasty bread, tallow smoke, and damp cloaks",
+          "peppery stew, sour wine, and sweat",
+          "burnt grease and spiced cider"
         ],
-        touch: [
-          "Cold condensation beads across slick, rough-hewn rock that bites your fingertips.",
-          "The air is heavy and breath-catching, cool enough to mist each exhale.",
-          "Gritty chalk dust clings to your palms and boots with every step deeper."
+        air: [
+          "hearth heat hits your face as soon as the door swings shut",
+          "the room feels thick, humid, and close with crowd warmth",
+          "a sharp rush of cold air rolls in whenever a patron leaves",
+          "sticky grime coats the edge of the nearest tabletop"
         ],
-        mood: [
-          "The cavern feels claustrophobic and ancient, pressing in from all sides.",
-          "A brooding, foreboding hush grips the passage, warning intruders to tread lightly.",
-          "Beneath the mountain's weight, time seems hollowed-out and forgotten."
+        detail: [
+          "deep knife marks and old drink rings scar the bar top",
+          "muddy straw has been swept loosely toward the hearthstones",
+          "someone's forgotten tin cup still sits half-full in the corner",
+          "a brass bell rests beside a ledger stained with dark ink"
         ]
       },
-      forest: {
+      "Temple / Shrine": {
+        nouns: ["sanctuary", "shrine", "nave", "chapel", "inner sanctum"],
         sight: [
-          "Gnarled boughs knit overhead into a brooding canopy that filters sunlight into bruised shafts.",
-          "Verdant ferns and mossy deadfall sprawl across a rutted, winding trail.",
-          "Sun-bleached mist curls low between towering trunks and jagged root systems."
+          "pale light filters through narrow stained glass onto worn flagstones",
+          "dozens of votive candles burn in neat, trembling rows",
+          "tall pillars rise into shadow above carved reliefs",
+          "thin ribbons of incense curl lazily toward the vaulted ceiling"
         ],
         sound: [
-          "Wind whispers sharply through brittle needles while dry twigs snap in the undergrowth.",
-          "Distant birdsong dies abruptly, leaving only the soft rustling of damp leaves.",
-          "A brisk creek chatters softly beyond a curtain of tangled briars."
+          "footsteps echo far longer than they should off the stone",
+          "a soft hum of hushed prayer drifts from the back alcove",
+          "wax pops quietly in the heavy silence",
+          "a distant chime resonates once and fades into the rafters"
         ],
         smell: [
-          "Crushed pine resin, petrichor, and rich turned earth rise sharply from the forest floor.",
-          "Damp moss blends with wildflower sweetness and the crisp bite of cedar.",
-          "Decaying leaves and cool, loamy humus hang heavy beneath the canopy."
+          "sweet resin incense, cool stone, and melted beeswax",
+          "crushed sage, old linen, and damp marble",
+          "stale floral offerings and dry mortar",
+          "clean cedar oil and ash from burnt petitions"
         ],
-        touch: [
-          "Brisk air nips at your cheeks while waterlogged moss squelches under your heels.",
-          "Coarse bark flakes away on your palms, slick with cool morning dew.",
-          "A biting draft weaves through the clearings, carrying the damp edge of coming rain."
+        air: [
+          "a hush settles over your shoulders like cool linen",
+          "the air feels noticeably colder than the street outside",
+          "still, reverent air hangs thick around the altar",
+          "marble chill radiates straight through the soles of your boots"
         ],
-        mood: [
-          "The woodland feels watchful and timeless, humming quietly with wild life.",
-          "An eerie, hushed expectancy settles between the trunks, as if the grove is listening.",
-          "Serene beauty threads gently through something older and far less forgiving."
+        detail: [
+          "kneeling stones sit hollowed smooth by decades of use",
+          "dried garlands hang crumbling from the edge of the altar",
+          "tarnished offering bowls hold a scattering of copper coins",
+          "gold leaf flakes gently from a weathered halo carving"
         ]
       },
-      ship: {
+      "Dungeon / Sewer": {
+        nouns: ["corridor", "cellblock", "stone passage", "under-hall", "tunnel"],
         sight: [
-          "Salt-crusted timber gleams under swinging brass lanterns that throw reeling shadows.",
-          "Coiled hemp rigging and tarred planks disappear into a hazy wall of harbor fog.",
-          "Sun-bleached canvas snaps overhead above churning, slate-gray swells."
+          "torchlight catches only the wet sheen on dressed stone blocks",
+          "iron bars stand streaked with orange rust inside dark alcoves",
+          "murky runoff crawls along a sunken channel down the center",
+          "black mold spreads in slow maps across the low arches"
         ],
         sound: [
-          "Heavy timbers creak and groan with every roll while halyards clack sharply against the mast.",
-          "Waves slap rhythmically along the hull beneath the distant cries of circling gulls.",
-          "Shifting cargo thuds below deck in a low, echoing cadence."
+          "slow drips plink rhythmically into unseen puddles",
+          "rusted chain links groan once somewhere down the hall",
+          "skittering claws vanish behind a floor grate",
+          "your breathing sounds uncomfortably loud between the tight walls"
         ],
         smell: [
-          "Briny sea spray, wet tar, and oiled rope fill the air with a sharp maritime tang.",
-          "Salty wind mingles with damp oak, rusted chain, and dried fish from the wharf.",
-          "Pungent pitch and warm hemp steam gently off the weathered planking."
+          "wet iron, sour mildew, and stagnant drain water",
+          "stale rot, sulfur, and cold mortar",
+          "acrid lamp oil and damp lime",
+          "coppery grime and old tallow"
         ],
-        touch: [
-          "A biting, damp wind stings your face and leaves a tacky crust of salt on your skin.",
-          "Slick, waterlogged boards shift subtly beneath your stance as the deck pitches.",
-          "Coarse, frayed rope bites your palms while sea mist chills your knuckles."
+        air: [
+          "heavy, clammy air clings straight to your skin",
+          "a sluggish draft carries a metallic chill from deeper down",
+          "slick condensation coats every surface your hand brushes",
+          "the low ceiling presses in tight above your head"
         ],
-        mood: [
-          "The harbor hums with restless energy, poised between departure and sudden storm.",
-          "A claustrophobic creak hangs in the air below decks, heavy with long-voyage tension.",
-          "Boundless sky meets gritty workaday sweat in a mood both bracing and volatile."
+        detail: [
+          "faint tally marks lie scratched into the stone beside the doorframe",
+          "rusted shackles dangle unevenly from a bolted iron ring",
+          "slick moss gathers where seepage leaks between the blocks",
+          "a collapsed hinge leaves one heavy door wedged ajar"
         ]
       },
-      tavern: {
+      "Cave / Mine": {
+        nouns: ["cavern", "tunnel", "shaft", "grotto", "chamber"],
         sight: [
-          "Firelit warmth spills across knotty oak tables, gleaming tankards, and soot-stained beams.",
-          "Amber hearth-glow softens thick curls of pipe smoke drifting beneath low rafters.",
-          "Flickering tallow candles illuminate scarred benches and scuffed, sawdust-strewn boards."
+          "jagged rock faces swallow lantern light within a few paces",
+          "pale mineral streaks glitter faintly along the damp walls",
+          "timber braces bow slightly beneath rough-hewn stone ceilings",
+          "a black drop-off disappears beneath the narrow ledge"
         ],
         sound: [
-          "A lively hum of murmured laughter, clinking pewter, and crackling hearth-wood fills the room.",
-          "Boots scrape loudly across sticky floors as a lute trills gently above the din.",
-          "Muffled arguments rise and fall beside the steady hiss of roasting fat."
+          "loose gravel clatters away into a distant hollow",
+          "echoes bend and repeat faintly off unseen chambers",
+          "water ticks steadily from the hanging limestone above",
+          "a low groan settles deep inside the rock face"
         ],
         smell: [
-          "Hearth-smoke, roasted meat, spiced ale, and melted beeswax swirl in the warm air.",
-          "Yeasty sourdough and rich herbal stew cling warmly to every wool cloak.",
-          "Sharp pipe-leaf mingles with spilled malt and charred wood."
+          "crushed wet stone, cold clay, and iron ore",
+          "earthy dampness and faint sulfur",
+          "old lantern soot and splintered pine timber",
+          "sharp limestone dust and mineral water"
         ],
-        touch: [
-          "Snug hearth-heat thaws numb fingers while grease-slicked tabletops catch the light.",
-          "The air feels thick and cozy, slightly muggy with crowd warmth and steam.",
-          "Well-worn benches wobble just slightly beneath leaning elbows."
+        air: [
+          "bitter underground chill settles straight into your bones",
+          "stale, unmoving air tastes faintly of chalk",
+          "a sudden cool draft breathes upward from the lower fissure",
+          "damp grit collects swiftly along your sleeves"
         ],
-        mood: [
-          "The common room feels welcoming and lived-in, a sturdy refuge against the road.",
-          "Beneath the cheerful clatter lingers the sharp, watchful buzz of rumors and secrets.",
-          "Rustic comfort wraps tightly around every table, unhurried and deeply familiar."
+        detail: [
+          "old pickaxe scars crisscross the narrow seam of rock",
+          "a rusted rail track vanishes under a pile of fallen scree",
+          "shallow pools mirror the ceiling with glass-smooth stillness",
+          "calcified ripples coat the floor like frozen wax"
         ]
       },
-      city: {
+      "City / Street": {
+        nouns: ["alley", "street", "plaza", "thoroughfare", "market lane"],
         sight: [
-          "Overhanging eaves pinch the rutted lane into shadow-choked strips of uneven cobble.",
-          "Lantern light gleams off slick flagstones, chalky plaster, and crowded market stalls.",
-          "Soot-stained masonry rises stark and imposing against an overcast, leaden sky."
+          "crowded eaves lean inward, trimming the sky down to a narrow ribbon",
+          "canvas awnings ripple above packed stalls and hanging lanterns",
+          "wet cobblestones glint with smeared grease and wagon tracks",
+          "weathered timber balconies sag beneath lines of drying laundry"
         ],
         sound: [
-          "Cart wheels rattle harshly over stone while hawkers shout and distant bells toll.",
-          "Muffled chatter spills from alley doorways beneath the clatter of iron horseshoes.",
-          "A steady, bustling drone weaves through echoing courtyard arches."
+          "iron-rimmed wheels rattle relentlessly over uneven cobbles",
+          "vendors call over one another beneath a steady wash of footsteps",
+          "a shutter slams sharply three stories up",
+          "dogs bark back and forth down a crooked side lane"
         ],
         smell: [
-          "Woodsmoke, roasting chestnuts, wet stone, and sharp gutter runoff mingle in the breeze.",
-          "Ozone and horse sweat hang heavy beneath the sweet drift of a corner bakery.",
-          "Acrid coal soot bites lightly against the smell of damp wool and spices."
+          "coal smoke, fried street food, and horse manure",
+          "baking bread, wet stone, and gutter runoff",
+          "spiced oil, tanned leather, and sour refuse",
+          "woodsmoke, damp mortar, and sharp vinegar"
         ],
-        touch: [
-          "Chilled wind funnels briskly down the narrow corridor of brick and slate.",
-          "Uneven, slick cobbles roll underfoot between pools of murky rainwater.",
-          "Shoulder-to-shoulder bustle leaves little room to stop or catch your breath."
+        air: [
+          "the air hangs thick with chimney haze and body warmth",
+          "erratic gusts funnel dirt and torn scraps down the lane",
+          "heat radiates off sun-baked paving stones even late in the day",
+          "a brisk breeze clears the stench only for a heartbeat"
         ],
-        mood: [
-          "The street pulses with industrious urgency, crowded yet sharply guarded.",
-          "A tense, watchful edge runs beneath the everyday noise of the district.",
-          "Chaotic energy spills from every archway, vibrant and unpredictable."
+        detail: [
+          "faded guild placards overlap crookedly on the corner post",
+          "chipped stone curbs show deep ruts carved by cart wheels",
+          "chalk markings sit hastily drawn beside a bolted side door",
+          "puddles hold oily rainbows near the sunken drain grate"
         ]
       },
-      temple: {
+      "Ship / Deck": {
+        nouns: ["deck", "quarterdeck", "vessel", "hold", "galley"],
         sight: [
-          "Vaulted arches rise into luminous dust-motes where gilded inlays catch pale daylight.",
-          "Flickering altar tapers illuminate alabaster pillars and weathered, moss-crept stone.",
-          "Stark symmetry draws the eye straight toward a shadow-draped shrine at the far wall."
+          "taut canvas sails billow sharply against a shifting horizon",
+          "coiled hemp ropes lie lashed around gleaming brass cleats",
+          "white sea spray bursts over the bow rail in quick sheets",
+          "swinging deck lanterns drag slow arcs across slick planking"
         ],
         sound: [
-          "Even the softest whisper lingers and swells into a resonant, hollow echo.",
-          "A hushed chime drifts gently from high rafters, fading slowly into stillness.",
-          "Sandals pad almost soundlessly across the smooth, chilled flagstone."
+          "heavy timbers groan steadily as the hull rolls with the swell",
+          "rigging lines snap and whistle through wooden pulleys",
+          "waves slap flat and loud against the tarred hull",
+          "boots thud in practiced rhythm across wet planks"
         ],
         smell: [
-          "Cedar-scented incense, sweet beeswax, and dry old stone hang serenely in the air.",
-          "Herbal smoke blends delicately with crisp, untouched dust.",
-          "A faint metallic tang from brass censers rides beneath warm floral resin."
+          "sharp brine, wet hemp rope, and black pine tar",
+          "salt-crusted oak, damp wool, and bilge water",
+          "fish oil, canvas mildew, and sea wind",
+          "cold spray and lingering lantern oil"
         ],
-        touch: [
-          "Chilled marble radiates a steady, reverent coolness straight through your soles.",
-          "Still, dry air rests lightly on the skin, undisturbed by outside wind.",
-          "Smooth, polished railings gleam cold beneath resting fingertips."
+        air: [
+          "stinging salt mist dries quickly across your cheeks and lips",
+          "the wind hits hard enough to lean into on the open deck",
+          "below the rail, the air feels cramped, damp, and pitching",
+          "every swell lifts your stomach slightly before dropping away"
         ],
-        mood: [
-          "The sanctum feels reverent and timeless, commanding quiet awe without a word.",
-          "A solemn, watchful stillness settles deep into the bones of every visitor.",
-          "Dignified serenity holds back the chaos of the world beyond the doors."
+        detail: [
+          "salt crusts pale inside the grooves between the deck boards",
+          "a tarnished bell swings quietly at the rail",
+          "stacked barrels strain against crossed lashing ropes",
+          "splintered gouges mark where heavy cargo once broke loose"
         ]
       },
-      ruins: {
+      "Port / Docks": {
+        nouns: ["wharf", "pier", "harbor", "dockside", "quay"],
         sight: [
-          "Crumbling arches and mossy rubble silhouette starkly against a bruised, amber sky.",
-          "Sun-bleached columns lie snapped among creeping vines and choked ash-pits.",
-          "Flickering embers from a low camp throw jagged shadows across scarred masonry."
+          "tangled masts rise like bare trees behind stacked wooden crates",
+          "tarred pilings sink into dark, trash-flecked harbor water",
+          "timber cranes angle outward over bobbing fishing skiffs",
+          "lanterns glow hazily through curling belts of coastal fog"
         ],
         sound: [
-          "Wind whistles mournfully through hollow window frames and loose, shifting gravel.",
-          "Popping firewood cracks brightly into an otherwise desolate, echoing quiet.",
-          "Distant stone settles with a faint grinding sigh beneath tangled ivy."
+          "gulls wheel overhead, shrieking over the rattle of cargo chains",
+          "heavy hulls thump softly against padded rope fenders",
+          "dockhands shout counts back and forth between wagons",
+          "water sloshes hollowly underneath the rotting boardwalk"
         ],
         smell: [
-          "Charred woodsmoke, dry dust, and crushed dry grass drift on the evening air.",
-          "Stale rain trapped in broken basins mixes softly with crisp petrichor.",
-          "Old mortar, ash, and wild thyme linger warmly around the camp ring."
+          "rotting kelp, salted fish, and hot pitch",
+          "briny harbor water, wet timber, and spilled spice crates",
+          "damp rope, iron rust, and coal smoke",
+          "low-tide mud and old herring barrels"
         ],
-        touch: [
-          "A biting twilight breeze sweeps cleanly across the exposed stone floor.",
-          "Gritty, crumbly rubble shifts beneath your boots while cool dew gathers on the rocks.",
-          "Warm fire-heat clings to your palms even as your back chills in the open draft."
+        air: [
+          "muggy salt air settles heavily over your collar",
+          "a sharp harbor wind cuts straight down between the warehouses",
+          "cold mist beads quietly along metal buckles and straps",
+          "the planks underfoot tremble slightly with each heavy wave"
         ],
-        mood: [
-          "The ruins feel desolate yet strangely dignified, haunted by quiet memory.",
-          "A fragile, liminal comfort wraps the camp against the vast dark outside.",
-          "Barren stonework wears a brooding defiance, stubbornly outlasting its builders."
+        detail: [
+          "slick green algae coats every piling up to the tide line",
+          "lost fishing nets hang tangled across a broken bollard",
+          "splintered crate lids lie strewn beside a muddy gangplank",
+          "rusted anchor chains trail straight into the opaque water"
+        ]
+      },
+      "Forest / Swamp": {
+        nouns: ["woodland", "glade", "marsh", "thicket", "mire"],
+        sight: [
+          "gnarled branches knit overhead, letting only pale speckles touch the moss",
+          "pale mist drifts low between blackened roots and murky pools",
+          "tangled undergrowth chokes out every straight line of sight",
+          "broad fronds droop heavy with beads of hanging dew"
+        ],
+        sound: [
+          "boots squelch softly in waterlogged leaf litter",
+          "insects drone steadily behind curtains of wet brush",
+          "a distant branch cracks sharply, followed by sudden quiet",
+          "frogs croak back and forth across the stagnant water"
+        ],
+        smell: [
+          "damp earth, crushed pine needles, and decaying leaves",
+          "peat mud, green moss, and stagnant marsh water",
+          "wild herbs, wet bark, and faint sweetness from hidden rot",
+          "cool rain-soaked loam and sharp cedar sap"
+        ],
+        air: [
+          "thick, humid air clings stubbornly beneath the canopy",
+          "a cool shadow-chill lingers even under bright skies",
+          "spongy ground gives slightly with every step you take",
+          "fine cobwebs brush lightly across your brow as you pass"
+        ],
+        detail: [
+          "shelf fungi crowd the damp flank of a fallen log",
+          "narrow animal tracks vanish straight into a wall of reeds",
+          "moss drapes heavily over stone markers half-swallowed by roots",
+          "murky pools sit mirror-still until a ripple widens from below"
+        ]
+      },
+      "Plains / Road": {
+        nouns: ["road", "valley", "meadow", "highway", "stretch of plains"],
+        sight: [
+          "rutted wheel tracks wind out across sweeping waves of grass",
+          "bleached fence posts lean unevenly along the dusty verge",
+          "a massive sky dominates the horizon with nowhere to hide",
+          "scattered wildflowers speckle the dry shoulders of the trail"
+        ],
+        sound: [
+          "tall grass hisses steadily as wind sweeps across the flats",
+          "gravel crunches sharply beneath every passing stride",
+          "a distant bird cries once from somewhere high overhead",
+          "leather gear creaks steadily in the long silence"
+        ],
+        smell: [
+          "sun-warmed grass, dry dust, and clover",
+          "fresh rain blowing in off the distant ridge",
+          "crushed sage, damp soil, and faint woodsmoke",
+          "warm hay and dry earth"
+        ],
+        air: [
+          "an open breeze pushes steadily across your shoulders",
+          "the air feels wide, crisp, and completely exposed",
+          "sunlight beats down unshaded along the packed dirt track",
+          "cool dusk air rises swiftly once the sun dips low"
+        ],
+        detail: [
+          "deep wagon ruts hold dry cracks from the last hard rain",
+          "a leaning milestone sits half-choked by creeping weeds",
+          "charred rings of stone mark an old roadside camp",
+          "wind-bent bushes cling tightly to the lone rock outcropping"
+        ]
+      },
+      "Mountain / Pass": {
+        nouns: ["pass", "ridge", "cliffside", "gorge", "high trail"],
+        sight: [
+          "sheared granite walls tower straight up into shredded clouds",
+          "narrow scree trails cling precariously above a plunging drop",
+          "stubborn tufts of alpine scrub wedge themselves into pale rock cracks",
+          "distant peaks glint white beneath blinding glare"
+        ],
+        sound: [
+          "biting wind whistles sharply through gaps in the crags",
+          "loose shale slides and rattles down the steep slope",
+          "your voice vanishes almost instantly into the open drop",
+          "distant stone cracks echoing faintly from the upper shelf"
+        ],
+        smell: [
+          "thin crisp air, cold granite, and crushed pine",
+          "dry lichen, frost, and wet slate",
+          "sharp ozone on the wind before a squall",
+          "clean snowmelt and dry mountain dust"
+        ],
+        air: [
+          "thin, bracing air makes every steep climb burn your lungs",
+          "gusts shove hard enough to catch cloaks and packs sideways",
+          "radiant chill rises steadily off the shaded rock faces",
+          "sunlight feels bright yet oddly powerless against the wind"
+        ],
+        detail: [
+          "a weathered cairn of stacked stones marks the blind turn",
+          "iron pitons sit rusted flat inside old cracks in the ledge",
+          "ice crusts the edges of shallow puddles tucked from the sun",
+          "twisted dwarf pines lean permanently downwind"
+        ]
+      },
+      "Desert / Wasteland": {
+        nouns: ["expanse", "dune field", "ash plain", "wasteland", "barren flat"],
+        sight: [
+          "heat shimmer bends the distant horizon into pale liquid glass",
+          "cracked clay flats stretch endlessly beneath a bleached sky",
+          "wind-carved ridges rise sharp and bare against low ash drifts",
+          "blackened stubs of dead wood jut thinly from the gray grit"
+        ],
+        sound: [
+          "fine grit hisses steadily across stone and leather",
+          "dry wind moans low across empty ruins and hollows",
+          "parched earth pops softly beneath heavy boots",
+          "an unsettling stillness swallows everything beyond arm's reach"
+        ],
+        smell: [
+          "dry ash, baked stone, and faint sulfur",
+          "sun-scorched dust and bitter alkali",
+          "warm sand and brittle, lifeless brush",
+          "sharp charcoal and dry mineral heat"
+        ],
+        air: [
+          "dry air pulls moisture straight off your lips and tongue",
+          "suffocating warmth radiates upward from the ground itself",
+          "fine dust settles silently into every fold of cloth",
+          "the temperature drops sharply the moment the light fades"
+        ],
+        detail: [
+          "bleached ribs of some forgotten beast half-sink beneath the sand",
+          "shallow ripples freeze across wind-scoured drifts of ash",
+          "crusted salt rings outline a dried-up basin",
+          "weathered stone foundations peek barely above the shifting grit"
         ]
       }
     };
 
-    // Vibe-specific modifiers woven in when user toggles vibe chips
-    const VIBE_BEATS = {
-      dark: {
-        sight: "Shadow-choked gloom swallows every far corner, leaving only stark silhouettes.",
-        sound: "The darkness seems to muffle sound, turning small rustles strangely loud.",
-        mood: "An oppressive blindness presses in, sharpening every instinct."
-      },
-      cold: {
-        touch: "A biting, numbing chill slips straight through cloak seams and stiffens your fingers.",
-        smell: "The air smells crisp, thin, and starkly cold against your lungs."
-      },
-      scary: {
-        mood: "The space feels tomb-like, uncanny, and intensely watchful—as if unseen eyes follow every step.",
-        sound: "A sudden faint creak hangs far too long in the eerie hush."
-      },
-      warm: {
-        touch: "Steady, golden warmth wraps generously across your face and thawed knuckles.",
-        sight: "Amber, firelit highlights soften every rough edge into gentle glow."
-      },
-      cozy: {
-        mood: "A snug, nestled comfort eases the tension right out of your shoulders.",
-        smell: "Warm woodsmoke, beeswax, and spiced hearth-air feel quietly inviting."
-      },
-      bright: {
-        sight: "Radiant, luminous light washes crisply across every polished surface and edge.",
-        mood: "An airy, open clarity leaves nowhere for shadows or doubt to linger."
-      },
-      damp: {
-        touch: "Slick, waterlogged surfaces bead with chill moisture that clings to your clothes.",
-        smell: "Heavy petrichor and stale mildew ride thick on every damp breath."
-      },
-      dry: {
-        touch: "Parched, dusty air dries your throat while fine grit coats every ledge.",
-        smell: "Chalky stone dust and brittle old fiber hang stagnant in the warmth."
-      },
-      grand: {
-        sight: "Towering, vaulted proportions dwarf every figure standing beneath the arches.",
-        sound: "Even cautious footsteps bloom into deep, resonant echoes overhead."
-      },
-      cramped: {
-        touch: "Narrow, cluttered lanes force shoulders sideways past heaped obstacles.",
-        mood: "A claustrophobic squeeze limits every sightline and escape route."
-      },
-      abandoned: {
-        sight: "Cobweb-shrouded fixtures sit rotting and peeling beneath thick blankets of gray dust.",
-        mood: "Hollowed-out neglect whispers clearly that no one has tended this place in years."
-      },
-      livedin: {
-        sight: "Scuffed thresholds, patched seams, and scattered tools tell stories of daily use.",
-        sound: "Layered, industrious chatter and clatter prove the space is vibrantly alive."
-      },
-      sacred: {
-        mood: "A tranquil, reverent stillness hushes the mind into quiet awe.",
-        smell: "Sweet cedar-scented resin and clean tallow linger softly like a blessing."
-      },
-      chaotic: {
-        sound: "Jarring clatter, sharp voices, and restless shuffling collide in a taut din.",
-        mood: "A feverish, volatile edge crackles through the air—one spark from chaos."
-      }
+    /* =====================================================================
+       VIBE MODIFIERS (Adjectives + Optional Atmospheric Clauses)
+       ===================================================================== */
+    const VIBE_DATA = {
+      Cold: { adj: ["frost-bitten", "icy", "bitterly cold", "chilled"], note: "Your breath fogs softly in the biting air." },
+      Warm: { adj: ["firelit", "sun-warmed", "amber-lit", "snug"], note: "A gentle warmth softens the edges of the space." },
+      Dark: { adj: ["shadow-choked", "pitch-dark", "dim", "gloomy"], note: "Darkness swallows the far corners almost completely." },
+      Bright: { adj: ["sun-drenched", "gleaming", "crisp", "starkly lit"], note: "Light spills freely across every worn surface." },
+      Ominous: { adj: ["ominous", "brooding", "oppressive", "grim"], note: "An uneasy feeling lingers, as if the place is waiting." },
+      Peaceful: { adj: ["quiet", "still", "sheltered", "tranquil"], note: "For a brief moment, nothing seems to rush you." },
+      Ancient: { adj: ["ancient", "weathered", "time-worn", "forgotten"], note: "Centuries of quiet wear mark every line of the architecture." },
+      "Lived-In": { adj: ["well-worn", "cluttered", "busy", "lived-in"], note: "Small signs of daily habit sit scattered within arm's reach." },
+      Cramped: { adj: ["cramped", "narrow", "tight", "claustrophobic"], note: "There is barely enough space to turn without brushing something." },
+      Cavernous: { adj: ["cavernous", "vaulted", "sweeping", "sprawling"], note: "The ceiling vanishes high overhead, making everything feel small." },
+      Damp: { adj: ["waterlogged", "clammy", "rain-soaked", "damp"], note: "Moisture clings quietly to cloth, wood, and stone alike." },
+      Dry: { adj: ["parched", "brittle", "dusty", "sun-bleached"], note: "Everything looks thirsty enough to crack at a touch." },
+      Ruined: { adj: ["crumbling", "hollowed-out", "abandoned", "ruined"], note: "Collapsed masonry and peeling seams tell of a rough end." },
+      Overgrown: { adj: ["moss-draped", "vine-choked", "overgrown", "tangled"], note: "Wild growth creeps boldly back over straight lines and stone." },
+      Chaotic: { adj: ["chaotic", "heaped", "disorganized", "tangled"], note: "Nothing rests in its proper place." },
+      Sacred: { adj: ["hushed", "solemn", "reverent", "consecrated"], note: "Even a whispered word feels too loud here." },
+      Eerie: { adj: ["uncanny", "tomb-like", "eerie", "unsettling"], note: "Every small sound carries a beat longer than it should." },
+      Wealthy: { adj: ["gilded", "polished", "immaculate", "ornate"], note: "Even the minor fixtures show expensive care." }
     };
 
-    // Word bank organized by sense & vibe
-    const WORD_BANK = {
-      sight: ["shadow-choked", "flickering", "amber", "sun-bleached", "brooding", "guttering", "cavernous", "rough-hewn", "gnarled", "rutted", "cobweb-shrouded", "gilded", "alabaster", "soot-stained", "translucent", "bruised", "vaulted", "overcast"],
-      sound: ["creaking", "groaning", "hushed", "echoing", "resonant", "rustling", "rattling", "hollow", "clattering", "whispering", "pattering", "rumbling", "grating", "jarring", "muffled", "chattering"],
-      smell: ["petrichor", "acrid", "sulfurous", "copper-tinged", "musty", "cedar-scented", "beeswax", "woodsmoke", "briny", "mildewed", "pungent", "hearth-smoke", "crisp", "ozone", "iron-rich", "spiced"],
-      touch: ["biting", "stifling", "waterlogged", "slick", "drafty", "numbing", "parched", "gritty", "coarse", "damp", "heavy", "muggy", "brisk", "brittle", "dusty", "snug"],
-      mood: ["liminal", "foreboding", "tomb-like", "watchful", "brooding", "uncanny", "claustrophobic", "desolate", "reverent", "serene", "volatile", "hollowed-out", "timeless", "idyllic", "austere", "feverish"]
+    /* =====================================================================
+       QUICK WORD BANK (Copy on Click)
+       ===================================================================== */
+    const WORD_BANK = [
+      {
+        title: "Light & Sky",
+        words: ["Sun-bleached", "Amber", "Hazy", "Leaden", "Bruised", "Firelit", "Shadow-choked", "Gleaming", "Flickering", "Stark"]
+      },
+      {
+        title: "Textures & Surfaces",
+        words: ["Rutted", "Jagged", "Waterlogged", "Slick", "Splintered", "Flagstone", "Velvet-draped", "Scarred", "Pockmarked", "Warped"]
+      },
+      {
+        title: "Space & Clutter",
+        words: ["Cavernous", "Vaulted", "Crammed", "Labyrinthine", "Austere", "Sweeping", "Choked", "Sprawling", "Exposed", "Hollow"]
+      },
+      {
+        title: "Air & Smell",
+        words: ["Briny", "Musty", "Cedar-scented", "Acrid", "Stagnant", "Sulfurous", "Crisp", "Muggy", "Stifling", "Copper-tinged"]
+      },
+      {
+        title: "Wear & Age",
+        words: ["Weathered", "Sagging", "Salt-crusted", "Moss-draped", "Cobweb-shrouded", "Crumbling", "Threadbare", "Ink-stained", "Sunken", "Peeling"]
+      }
+    ];
+
+    /* =====================================================================
+       APP STATE
+       ===================================================================== */
+    const STORAGE_KEY_SAVED = "ficena_descriptor_saved_v2";
+    const STORAGE_KEY_COLLAPSED = "ficena_descriptor_collapsed_v1";
+
+    let state = {
+      env: "Home / Interior",
+      vibes: new Set(["Dark", "Ominous"]),
+      senses: new Set(["sight", "sound", "smell", "air", "detail"]),
+      detail: "balanced",
+      beats: {},
+      locks: {},
+      currentText: "",
+      collapsed: {}
     };
 
-    // =========================================================================
-    // STATE
-    // =========================================================================
-    const state = {
-      env: "interior",
-      vibes: new Set(["dark", "cold", "scary"]),
-      senses: new Set(["sight", "sound", "smell", "touch", "mood"]),
-      detail: "rich",
-      locked: { sight: false, sound: false, smell: false, touch: false, mood: false },
-      currentBeats: { sight: "", sound: "", smell: "", touch: "", mood: "" },
-      saved: []
-    };
+    try {
+      const savedCollapse = JSON.parse(localStorage.getItem(STORAGE_KEY_COLLAPSED) || "{}");
+      if (savedCollapse && typeof savedCollapse === "object") state.collapsed = savedCollapse;
+    } catch {}
 
-    const STORAGE_KEY = "ficena_descriptor_saved_v1";
-
-    // =========================================================================
-    // HELPERS
-    // =========================================================================
-    const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
-
-    function showToast(msg) {
-      const toast = document.getElementById("toast");
-      toast.textContent = msg;
-      toast.classList.add("show");
-      clearTimeout(window.__toastTimer);
-      window.__toastTimer = setTimeout(() => toast.classList.remove("show"), 1900);
+    function pick(arr) {
+      return arr[Math.floor(Math.random() * arr.length)];
     }
 
-    function copyText(text, msg = "Copied to clipboard!") {
-      const ta = document.createElement("textarea");
-      ta.value = text;
-      ta.style.position = "fixed";
-      ta.style.opacity = "0";
-      document.body.appendChild(ta);
-      ta.select();
-      try {
-        document.execCommand("copy");
-        showToast(msg);
-      } catch (e) {
-        showToast("Copy failed — select text manually.");
-      }
-      document.body.removeChild(ta);
+    function capitalize(str) {
+      return str ? str.charAt(0).toUpperCase() + str.slice(1) : "";
     }
 
-    function loadSaved() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) state.saved = JSON.parse(raw);
-      } catch (e) {
-        state.saved = [];
-      }
+    function saveCollapsedState() {
+      localStorage.setItem(STORAGE_KEY_COLLAPSED, JSON.stringify(state.collapsed));
     }
 
-    function persistSaved() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state.saved));
-      } catch (e) {}
-    }
-
-    // =========================================================================
-    // GENERATION
-    // =========================================================================
-    function generateBeat(senseId) {
-      const envPool = ENV_BEATS[state.env]?.[senseId] || [];
-      const vibeCandidates = [];
-      state.vibes.forEach((v) => {
-        if (VIBE_BEATS[v]?.[senseId]) vibeCandidates.push(VIBE_BEATS[v][senseId]);
+    /* =====================================================================
+       RENDER FILTERS & COLLAPSIBLE SECTIONS
+       ===================================================================== */
+    function initCollapsibleSections() {
+      document.querySelectorAll(".filter-section").forEach(sec => {
+        const key = sec.dataset.section;
+        const toggle = sec.querySelector(".section-toggle");
+        if (state.collapsed[key]) {
+          sec.classList.add("collapsed");
+          toggle.setAttribute("aria-expanded", "false");
+        }
+        const handleToggle = e => {
+          if (e.target.closest(".mini-reset")) return;
+          const isCollapsed = sec.classList.toggle("collapsed");
+          toggle.setAttribute("aria-expanded", String(!isCollapsed));
+          state.collapsed[key] = isCollapsed;
+          saveCollapsedState();
+        };
+        toggle.addEventListener("click", handleToggle);
+        toggle.addEventListener("keydown", e => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            handleToggle(e);
+          }
+        });
       });
 
-      // Blend vibe beat ~50% of the time if available, else pick env beat
-      if (vibeCandidates.length > 0 && Math.random() < 0.55) {
-        return pick(vibeCandidates);
-      }
-      return pick(envPool);
+      document.getElementById("expandAllBtn").onclick = () => {
+        document.querySelectorAll(".filter-section").forEach(sec => {
+          sec.classList.remove("collapsed");
+          sec.querySelector(".section-toggle").setAttribute("aria-expanded", "true");
+          state.collapsed[sec.dataset.section] = false;
+        });
+        saveCollapsedState();
+      };
+
+      document.getElementById("collapseAllBtn").onclick = () => {
+        document.querySelectorAll(".filter-section").forEach(sec => {
+          sec.classList.add("collapsed");
+          sec.querySelector(".section-toggle").setAttribute("aria-expanded", "false");
+          state.collapsed[sec.dataset.section] = true;
+        });
+        saveCollapsedState();
+      };
     }
 
-    function generateDescription(respectLocks = false) {
-      SENSES.forEach((s) => {
-        if (!respectLocks || !state.locked[s.id] || !state.currentBeats[s.id]) {
-          state.currentBeats[s.id] = generateBeat(s.id);
+    function renderEnvs() {
+      const container = document.getElementById("envContainer");
+      container.innerHTML = "";
+      ENV_GROUPS.forEach(group => {
+        const label = document.createElement("div");
+        label.className = "env-group-label";
+        label.textContent = group.label;
+        container.appendChild(label);
+
+        const wrap = document.createElement("div");
+        wrap.className = "chips";
+        group.items.forEach(env => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "chip" + (state.env === env ? " active" : "");
+          btn.textContent = env;
+          btn.onclick = () => {
+            state.env = env;
+            state.locks = {};
+            renderEnvs();
+            updateBadges();
+            generateScene(false);
+          };
+          wrap.appendChild(btn);
+        });
+        container.appendChild(wrap);
+      });
+    }
+
+    function renderVibes() {
+      const wrap = document.getElementById("vibeChips");
+      wrap.innerHTML = "";
+      VIBES.forEach(vibe => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "chip" + (state.vibes.has(vibe) ? " active" : "");
+        btn.textContent = vibe;
+        btn.onclick = () => {
+          if (state.vibes.has(vibe)) state.vibes.delete(vibe);
+          else state.vibes.add(vibe);
+          renderVibes();
+          updateBadges();
+          generateScene(false);
+        };
+        wrap.appendChild(btn);
+      });
+    }
+
+    function renderSenses() {
+      const wrap = document.getElementById("senseChips");
+      wrap.innerHTML = "";
+      SENSES.forEach(s => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "chip" + (state.senses.has(s.id) ? " active" : "");
+        btn.textContent = s.label;
+        btn.onclick = () => {
+          if (state.senses.has(s.id) && state.senses.size > 1) state.senses.delete(s.id);
+          else state.senses.add(s.id);
+          renderSenses();
+          updateBadges();
+          composeOutput();
+          renderBeats();
+        };
+        wrap.appendChild(btn);
+      });
+    }
+
+    function updateBadges() {
+      document.getElementById("envBadge").textContent = state.env;
+      document.getElementById("vibesBadge").textContent =
+        state.vibes.size === 0 ? "None" : `${state.vibes.size} selected`;
+      document.getElementById("sensesBadge").textContent =
+        state.senses.size === SENSES.length ? "All" : `${state.senses.size} of ${SENSES.length}`;
+      document.getElementById("detailBadge").textContent = capitalize(state.detail);
+
+      const tagsWrap = document.getElementById("activeTags");
+      const tags = [state.env, ...state.vibes];
+      tagsWrap.innerHTML = tags.map(t => `<span class="active-tag">${t}</span>`).join("");
+    }
+
+    /* =====================================================================
+       GENERATION ENGINE
+       ===================================================================== */
+    function generateScene(respectLocks = false) {
+      const data = ENV_DATA[state.env] || ENV_DATA[ALL_ENVS[0]];
+      const newBeats = { ...state.beats };
+
+      if (!respectLocks || !state.locks.noun) {
+        newBeats.noun = pick(data.nouns);
+      }
+
+      SENSES.forEach(s => {
+        if (!respectLocks || !state.locks[s.id]) {
+          newBeats[s.id] = pick(data[s.id]);
         }
       });
-      renderOutput();
+
+      const activeVibes = [...state.vibes];
+      if (!respectLocks || !state.locks.adj) {
+        const adjPool = activeVibes.flatMap(v => (VIBE_DATA[v]?.adj || []));
+        if (adjPool.length >= 2) {
+          const first = pick(adjPool);
+          const rest = adjPool.filter(a => a !== first);
+          newBeats.adj = rest.length ? `${first}, ${pick(rest)}` : first;
+        } else if (adjPool.length === 1) {
+          newBeats.adj = adjPool[0];
+        } else {
+          newBeats.adj = "";
+        }
+      }
+
+      if (!respectLocks || !state.locks.note) {
+        const notePool = activeVibes.map(v => VIBE_DATA[v]?.note).filter(Boolean);
+        newBeats.note = notePool.length ? pick(notePool) : "";
+      }
+
+      state.beats = newBeats;
+      composeOutput();
+      renderBeats();
     }
 
-    function buildProse() {
-      const activeSenses = SENSES.filter((s) => state.senses.has(s.id));
-      if (activeSenses.length === 0) {
-        return "Select at least one focus sense on the left to build a scene description.";
-      }
+    function composeOutput() {
+      const b = state.beats;
+      const opener = b.adj
+        ? `The ${b.adj} ${b.noun} opens before you.`
+        : `The ${b.noun} opens before you.`;
 
-      if (state.detail === "concise") {
-        // 1-2 tight sentences
-        return activeSenses
-          .slice(0, 2)
-          .map((s) => state.currentBeats[s.id])
-          .join(" ");
-      }
+      const sentences = [opener];
+      const activeIds = SENSES.filter(s => state.senses.has(s.id)).map(s => s.id);
 
-      if (state.detail === "vivid") {
-        // Full read-aloud box with an extra atmospheric closer
-        const core = activeSenses.map((s) => state.currentBeats[s.id]).join(" ");
-        const envObj = ENVIRONMENTS.find((e) => e.id === state.env);
-        const closerPool = [
-          `For a heartbeat, the ${envObj.noun} seems to hold its breath around you—waiting to see what you do first.`,
-          `Every detail pulls your attention deeper into the ${envObj.noun}, where nothing feels entirely accidental.`,
-          `You pause just inside the threshold, letting your senses adjust to the shifting weight of the ${envObj.noun}.`
-        ];
-        return `${core} ${pick(closerPool)}`;
-      }
-
-      // Rich (default): cohesive paragraph of all active senses
-      return activeSenses.map((s) => state.currentBeats[s.id]).join(" ");
-    }
-
-    // =========================================================================
-    // RENDERING
-    // =========================================================================
-    function renderFilters() {
-      // Environments
-      const envWrap = document.getElementById("envChips");
-      envWrap.innerHTML = ENVIRONMENTS.map(
-        (e) => `<button type="button" class="chip ${state.env === e.id ? "active" : ""}" data-env="${e.id}">${e.label}</button>`
-      ).join("");
-      envWrap.querySelectorAll("button").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          state.env = btn.dataset.env;
-          renderFilters();
-          generateDescription(true);
-        });
-      });
-
-      // Vibes
-      const vibeWrap = document.getElementById("vibeChips");
-      vibeWrap.innerHTML = VIBES.map(
-        (v) => `<button type="button" class="chip ${state.vibes.has(v.id) ? "active" : ""}" data-vibe="${v.id}">${v.label}</button>`
-      ).join("");
-      vibeWrap.querySelectorAll("button").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const id = btn.dataset.vibe;
-          if (state.vibes.has(id)) state.vibes.delete(id);
-          else state.vibes.add(id);
-          renderFilters();
-          generateDescription(true);
-        });
-      });
-
-      // Focus Senses
-      const senseWrap = document.getElementById("senseChips");
-      senseWrap.innerHTML = SENSES.map(
-        (s) => `<button type="button" class="chip ${state.senses.has(s.id) ? "active" : ""}" data-sense="${s.id}">${s.icon} ${s.label}</button>`
-      ).join("");
-      senseWrap.querySelectorAll("button").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const id = btn.dataset.sense;
-          if (state.senses.has(id)) state.senses.delete(id);
-          else state.senses.add(id);
-          renderFilters();
-          renderOutput();
-        });
-      });
-
-      // Detail Level
-      document.querySelectorAll("#detailSeg .seg-btn").forEach((btn) => {
-        btn.classList.toggle("active", btn.dataset.detail === state.detail);
-      });
-      const hintMap = {
-        concise: "1–2 punchy sentences for fast mid-combat or hallway drops.",
-        rich: "1 cohesive paragraph weaving all selected senses.",
-        vivid: "Full read-aloud box with an extra evocative sensory beat."
+      const clauseMap = {
+        sight: b.sight ? `${capitalize(b.sight)}.` : "",
+        sound: b.sound ? `${capitalize(b.sound)}.` : "",
+        smell: b.smell ? `The air carries the scent of ${b.smell}.` : "",
+        air: b.air ? `${capitalize(b.air)}.` : "",
+        detail: b.detail ? `Nearby, ${b.detail}.` : ""
       };
-      document.getElementById("detailHint").textContent = hintMap[state.detail];
-    }
 
-    function renderOutput() {
-      const envObj = ENVIRONMENTS.find((e) => e.id === state.env);
-      document.getElementById("sceneTitle").textContent = envObj ? envObj.label : "Scene";
+      const maxBeats = state.detail === "punchy" ? 2 : state.detail === "balanced" ? 3 : 5;
+      const chosen = activeIds.slice(0, maxBeats);
 
-      // Active filter badges
-      const badgeWrap = document.getElementById("activeFilterBadges");
-      const vibeLabels = VIBES.filter((v) => state.vibes.has(v.id)).map(
-        (v) => `<span class="px-2 py-0.5 rounded bg-[#c8a252]/15 border border-[#c8a252]/40 text-[11px] text-[#e6c67c]">${v.label}</span>`
-      );
-      badgeWrap.innerHTML = vibeLabels.join("");
-
-      // Main read-aloud prose
-      document.getElementById("generatedProse").textContent = buildProse();
-
-      // Sensory breakdown beats with Lock/Pin
-      const beatsWrap = document.getElementById("sensoryBeats");
-      const activeSenses = SENSES.filter((s) => state.senses.has(s.id));
-      beatsWrap.innerHTML = activeSenses
-        .map((s) => {
-          const isLocked = state.locked[s.id];
-          return `
-            <div class="sense-beat ${isLocked ? "locked" : ""} px-3.5 py-2.5 flex items-start justify-between gap-3">
-              <div class="min-w-0">
-                <div class="text-[11px] uppercase tracking-wider font-bold ${isLocked ? "text-[#e6c67c]" : "text-[#c8a252]"}">
-                  ${s.icon} ${s.label}
-                </div>
-                <p class="text-xs sm:text-sm text-[#d8dee9] mt-0.5 leading-relaxed">${state.currentBeats[s.id]}</p>
-              </div>
-              <div class="flex items-center gap-1.5 shrink-0">
-                <button type="button" data-lock="${s.id}"
-                  class="px-2 py-1 rounded text-[11px] font-semibold border transition cursor-pointer ${
-                    isLocked
-                      ? "bg-[#c8a252]/25 border-[#c8a252] text-[#e6c67c]"
-                      : "bg-[#0d1424] border-[#283655] text-[#92a0ba] hover:border-[#c8a252]"
-                  }"
-                  title="Lock this sense">
-                  ${isLocked ? "🔒 Locked" : "🔓 Lock"}
-                </button>
-              </div>
-            </div>
-          `;
-        })
-        .join("");
-
-      beatsWrap.querySelectorAll("button[data-lock]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const id = btn.dataset.lock;
-          state.locked[id] = !state.locked[id];
-          renderOutput();
-        });
+      chosen.forEach(id => {
+        if (clauseMap[id]) sentences.push(clauseMap[id]);
       });
 
-      renderWordBank();
+      if (state.detail !== "punchy" && b.note) {
+        sentences.push(b.note);
+      }
+
+      state.currentText = sentences.join(" ");
+      document.getElementById("outputText").textContent = state.currentText;
     }
 
-    function renderWordBank() {
-      const container = document.getElementById("wordBankContainer");
-      const visibleSenses = SENSES.filter((s) => state.senses.has(s.id));
-      container.innerHTML = visibleSenses
-        .map((s) => {
-          const words = WORD_BANK[s.id] || [];
-          return `
-            <div class="p-3.5 rounded-xl bg-[#0d1424]/60 border border-[#283655]">
-              <h3 class="text-xs font-bold uppercase tracking-wider text-[#c8a252] mb-2">${s.icon} ${s.label}</h3>
-              <div class="flex flex-wrap gap-1.5">
-                ${words.map((w) => `<button type="button" class="word-chip" data-word="${w}">${w}</button>`).join("")}
-              </div>
-            </div>
-          `;
-        })
-        .join("");
-
-      container.querySelectorAll(".word-chip").forEach((btn) => {
-        btn.addEventListener("click", () => copyText(btn.dataset.word, `Copied "${btn.dataset.word}"`));
-      });
-    }
-
-    function renderSavedScenes() {
-      const list = document.getElementById("savedScenesList");
-      if (state.saved.length === 0) {
-        list.innerHTML = `
-          <div class="text-center py-6 px-4 rounded-xl border border-dashed border-[#283655] text-xs sm:text-sm text-[#92a0ba]">
-            No saved scenes yet. Click <strong>Save to Favorites</strong> above to keep descriptions for your session.
+    function renderBeats() {
+      const grid = document.getElementById("beatsGrid");
+      grid.innerHTML = "";
+      SENSES.forEach(s => {
+        if (!state.senses.has(s.id)) return;
+        const isLocked = !!state.locks[s.id];
+        const card = document.createElement("div");
+        card.className = "beat-card" + (isLocked ? " locked" : "");
+        card.innerHTML = `
+          <div class="beat-head">
+            <span>${s.label}</span>
+            <button class="pin-btn" type="button">${isLocked ? "Pinned" : "Pin"}</button>
           </div>
+          <div class="beat-text">${capitalize(state.beats[s.id] || "")}</div>
         `;
+        card.querySelector(".pin-btn").onclick = () => {
+          state.locks[s.id] = !state.locks[s.id];
+          renderBeats();
+        };
+        grid.appendChild(card);
+      });
+    }
+
+    /* =====================================================================
+       WORD BANK
+       ===================================================================== */
+    function renderWordBank() {
+      const grid = document.getElementById("wordBankGrid");
+      grid.innerHTML = WORD_BANK.map(group => `
+        <div class="bank-group">
+          <h3>${group.title}</h3>
+          <div class="word-list">
+            ${group.words.map(w => `<button class="word-pill" type="button" data-word="${w}">${w}</button>`).join("")}
+          </div>
+        </div>
+      `).join("");
+
+      grid.querySelectorAll(".word-pill").forEach(btn => {
+        btn.onclick = () => copyText(btn.dataset.word, `Copied "${btn.dataset.word}"`);
+      });
+    }
+
+    /* =====================================================================
+       COPY & FAVORITES (localStorage)
+       ===================================================================== */
+    let feedbackTimer = null;
+    function copyText(text, msg = "Copied!") {
+      navigator.clipboard?.writeText(text).catch(() => {});
+      const el = document.getElementById("copyFeedback");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(feedbackTimer);
+      feedbackTimer = setTimeout(() => el.classList.remove("show"), 1600);
+    }
+
+    function getSaved() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY_SAVED) || "[]");
+      } catch {
+        return [];
+      }
+    }
+
+    function saveFavorite() {
+      const items = getSaved();
+      items.unshift({
+        id: Date.now(),
+        env: state.env,
+        vibes: [...state.vibes],
+        text: state.currentText
+      });
+      localStorage.setItem(STORAGE_KEY_SAVED, JSON.stringify(items.slice(0, 40)));
+      renderSaved();
+      copyText(state.currentText, "Saved!");
+    }
+
+    function renderSaved() {
+      const list = document.getElementById("savedList");
+      const items = getSaved();
+      if (!items.length) {
+        list.innerHTML = `<p class="empty-msg">No saved descriptions yet. Click "Save Favorite" to keep your best read-aloud boxes here.</p>`;
         return;
       }
-
-      list.innerHTML = state.saved
-        .map(
-          (item, idx) => `
-          <div class="p-4 rounded-xl bg-[#0d1424]/70 border border-[#283655] hover:border-[#c8a252]/50 transition">
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
-              <div class="flex items-center gap-2">
-                <strong class="font-serif-ficena text-sm text-[#f4ebd9]">${item.label}</strong>
-                <span class="text-[11px] px-2 py-0.5 rounded bg-[#152038] text-[#c8a252] border border-[#3a352a]">${item.envLabel}</span>
-              </div>
-              <span class="text-[11px] text-[#92a0ba]">${item.timestamp}</span>
-            </div>
-            <p class="font-serif-ficena text-sm text-[#d8dee9] leading-relaxed mb-3">${item.text}</p>
-            <div class="flex items-center gap-2">
-              <button type="button" data-copy-idx="${idx}" class="btn-secondary px-3 py-1 text-xs font-semibold cursor-pointer">Copy</button>
-              <button type="button" data-del-idx="${idx}" class="px-3 py-1 rounded text-xs text-rose-300 border border-rose-500/30 hover:bg-rose-500/10 cursor-pointer">Delete</button>
-            </div>
+      list.innerHTML = items.map(item => `
+        <div class="saved-item">
+          <div class="saved-meta">
+            <span>${item.env}${item.vibes.length ? " · " + item.vibes.join(", ") : ""}</span>
           </div>
-        `
-        )
-        .join("");
+          <div class="saved-text">${item.text}</div>
+          <div class="saved-actions">
+            <button class="btn btn-sm" type="button" data-copy-id="${item.id}">Copy</button>
+            <button class="btn btn-sm btn-danger" type="button" data-del-id="${item.id}">Delete</button>
+          </div>
+        </div>
+      `).join("");
 
-      list.querySelectorAll("button[data-copy-idx]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const item = state.saved[Number(btn.dataset.copyIdx)];
-          if (item) copyText(item.text, "Saved scene copied!");
-        });
+      list.querySelectorAll("[data-copy-id]").forEach(btn => {
+        btn.onclick = () => {
+          const found = items.find(i => String(i.id) === btn.dataset.copyId);
+          if (found) copyText(found.text, "Copied!");
+        };
       });
 
-      list.querySelectorAll("button[data-del-idx]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          state.saved.splice(Number(btn.dataset.delIdx), 1);
-          persistSaved();
-          renderSavedScenes();
-        });
+      list.querySelectorAll("[data-del-id]").forEach(btn => {
+        btn.onclick = () => {
+          const next = items.filter(i => String(i.id) !== btn.dataset.delId);
+          localStorage.setItem(STORAGE_KEY_SAVED, JSON.stringify(next));
+          renderSaved();
+        };
       });
     }
 
-    function saveCurrentScene() {
-      const text = buildProse();
-      if (!text || text.startsWith("Select at least")) return;
-      const input = document.getElementById("sceneLabelInput");
-      const envObj = ENVIRONMENTS.find((e) => e.id === state.env);
-      const label = input.value.trim() || `${envObj.label} Scene`;
-      const timestamp = new Date().toLocaleString([], {
-        month: "short",
-        day: "numeric",
-        hour: "numeric",
-        minute: "2-digit"
-      });
-      state.saved.unshift({ label, envLabel: envObj.label, text, timestamp });
-      input.value = "";
-      persistSaved();
-      renderSavedScenes();
-      showToast(`Saved "${label}"`);
-    }
+    /* =====================================================================
+       EVENTS & BOOT
+       ===================================================================== */
+    document.getElementById("envResetBtn").onclick = () => {
+      state.env = "Home / Interior";
+      state.locks = {};
+      renderEnvs();
+      updateBadges();
+      generateScene(false);
+    };
 
-    // =========================================================================
-    // EVENT BINDINGS
-    // =========================================================================
-    document.getElementById("detailSeg").querySelectorAll(".seg-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
+    document.getElementById("vibesResetBtn").onclick = () => {
+      state.vibes.clear();
+      renderVibes();
+      updateBadges();
+      generateScene(false);
+    };
+
+    document.getElementById("sensesResetBtn").onclick = () => {
+      state.senses = new Set(SENSES.map(s => s.id));
+      renderSenses();
+      updateBadges();
+      composeOutput();
+      renderBeats();
+    };
+
+    document.querySelectorAll("#detailSeg button").forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll("#detailSeg button").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
         state.detail = btn.dataset.detail;
-        renderFilters();
-        renderOutput();
-      });
+        updateBadges();
+        composeOutput();
+      };
     });
 
-    document.getElementById("generateBtn").addEventListener("click", () => generateDescription(false));
-    document.getElementById("rerollUnlockedBtn").addEventListener("click", () => generateDescription(true));
-    document.getElementById("copyReadAloudBtn").addEventListener("click", () => copyText(buildProse(), "Read-aloud copied!"));
-    document.getElementById("saveFavoriteBtn").addEventListener("click", saveCurrentScene);
-    document.getElementById("saveLabeledBtn").addEventListener("click", saveCurrentScene);
+    document.getElementById("generateBtn").onclick = () => generateScene(false);
+    document.getElementById("rerollUnlockedBtn").onclick = () => generateScene(true);
+    document.getElementById("clearLocksBtn").onclick = () => {
+      state.locks = {};
+      renderBeats();
+    };
 
-    document.getElementById("clearSavedBtn").addEventListener("click", () => {
-      state.saved = [];
-      persistSaved();
-      renderSavedScenes();
-      showToast("Saved history cleared");
-    });
+    document.getElementById("copyBtn").onclick = () => copyText(state.currentText, "Copied!");
+    document.getElementById("saveBtn").onclick = saveFavorite;
+    document.getElementById("clearSavedBtn").onclick = () => {
+      localStorage.removeItem(STORAGE_KEY_SAVED);
+      renderSaved();
+    };
 
-    document.getElementById("envResetBtn").addEventListener("click", () => {
-      state.env = "interior";
-      renderFilters();
-      generateDescription(false);
-    });
-
-    document.getElementById("vibeClearBtn").addEventListener("click", () => {
-      state.vibes.clear();
-      renderFilters();
-      generateDescription(true);
-    });
-
-    document.getElementById("sensesAllBtn").addEventListener("click", () => {
-      state.senses = new Set(SENSES.map((s) => s.id));
-      renderFilters();
-      renderOutput();
-    });
-
-    document.getElementById("clearFiltersBtn").addEventListener("click", () => {
-      state.env = "interior";
-      state.vibes.clear();
-      state.senses = new Set(SENSES.map((s) => s.id));
-      state.locked = { sight: false, sound: false, smell: false, touch: false, mood: false };
-      renderFilters();
-      generateDescription(false);
-    });
-
-    document.getElementById("randomizeAllBtn").addEventListener("click", () => {
-      state.env = pick(ENVIRONMENTS).id;
-      state.vibes.clear();
-      const shuffled = [...VIBES].sort(() => Math.random() - 0.5);
-      const count = 2 + Math.floor(Math.random() * 2);
-      shuffled.slice(0, count).forEach((v) => state.vibes.add(v.id));
-      state.locked = { sight: false, sound: false, smell: false, touch: false, mood: false };
-      renderFilters();
-      generateDescription(false);
-      showToast("Randomized scene!");
-    });
-
-    // =========================================================================
-    // INIT
-    // =========================================================================
-    loadSaved();
-    renderFilters();
-    generateDescription(false);
-    renderSavedScenes();
+    initCollapsibleSections();
+    renderEnvs();
+    renderVibes();
+    renderSenses();
+    renderWordBank();
+    renderSaved();
+    updateBadges();
+    generateScene(false);
   </script>
 </body>
 </html>
-```
